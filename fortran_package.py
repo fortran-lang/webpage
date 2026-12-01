@@ -4,19 +4,6 @@ import yaml
 from pathlib import Path
 from collections import Counter
 import json
-import requests
-
-
-def get_contributors(repo: str) -> list[str]:
-    """Query GitHub REST API to determine the contributors to a repository.
-
-    :arg repo: repository name
-    :return: list of GitHub usernames for contributors to the repository
-    """
-    info = requests.get(f"https://api.github.com/repos/{repo}/contributors").json()
-    if "message" in info:
-        raise RuntimeError(info["message"])
-    return [contributor["login"] for contributor in info]
 
 
 def update_json_files() -> None:
@@ -84,21 +71,3 @@ def update_json_files() -> None:
         json.dump(fortran_tags, f)
     with open(root / "data" / "fortran_package.json", "w") as f:
         json.dump(fortran_packages, f)
-
-    # --- Gather contributor information for all fortran-lang repositories
-
-    repos = [
-        "fortran-lang/fortran-lang.org",
-        "fortran-lang/webpage",
-        "fortran-lang/fpm",
-        "fortran-lang/stdlib",
-        "j3-fortran/fortran_proposals",
-    ]
-    contributors = set()
-    for repo in repos:
-        contributors.update(get_contributors(repo))
-    contributors = list(contributors)
-    contributors.sort()
-    contributor_repo = {"repo": "fortran-lang", "contributor": contributors}
-    with open(root / "data" / "contributor.json", "w") as f:
-        json.dump(contributor_repo, f)
