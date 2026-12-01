@@ -26,10 +26,10 @@ Fortran is the oldest programming language in active use and it underpins multi-
 What is Fortran used for?
 :::
 
-Fortran is mostly used in domains that adopted computation early--science and engineering. These include numerical weather and ocean prediction, computational fluid dynamics, applied math, statistics, and finance. Fortran is the dominant language of High Performance Computing and is used to [benchmark the fastest supercomputers in the world](https://top500.org/).
+Fortran is mostly used in domains that adopted computation early--science and engineering. These include numerical weather and ocean prediction, computational fluid dynamics, applied math, statistics, finance and many others. Fortran is the dominant language of High Performance Computing and is used to [benchmark the fastest supercomputers in the world](https://top500.org/).
 
 :::{div} sd-fs-5 sd-font-weight-bold
-My boss gave me 2M lines of old Fortran, what should I do?
+Sounds great! How do I get started?
 :::
 
 Check out our [Quickstart guide](learn/os_setup/index) to help you get set up.
@@ -96,7 +96,7 @@ Fortran directly supports parallel programming with its intuitive array-like syn
 Interoperable
 :::
 
-Fortran's standardized C interoperability enables seamless integration into multi-language projects, enabling the optimization of performance-critical components.
+Fortran's [standardized C interoperability](learn/intrinsics/cfi/) enables seamless integration into multi-language projects, enabling the optimization of performance-critical components.
 
 
 <div class="index_joinus_mobile">
