@@ -22,24 +22,25 @@ jobs:
           git fetch origin pull/${{github.event.issue.number}}/head:pr-${{github.event.issue.number}}
           git checkout pr-${{github.event.issue.number}}
 
-      - name: Setup Python
-        uses: actions/setup-python@v7
+      # This runs the pull request's code in the context of main, so it must
+      # not write a cache that the deploy in build.yml could restore.
+      - name: Setup pixi
+        uses: prefix-dev/setup-pixi@v0.11.3
         with:
-          python-version: "3.13"
-
-      - name: Install sphinx
-        run: pip3 install --user -r requirements.txt
+          locked: true
+          cache: true
+          cache-write: false
 
       - name: Safe workflow for build preview
         run: if [ -d "build" ]; then rm -Rf build; fi
 
       - name: Build page
         if: contains(github.event.comment.body, '#build_preview')  
-        run: python3 build.py en
+        run: pixi run build en
 
       - name: Build page translations
         if: contains(github.event.comment.body, '#build_translation')  
-        run: python3 build.py 
+        run: pixi run build
 
       - run: touch build/html/.nojekyll
 
