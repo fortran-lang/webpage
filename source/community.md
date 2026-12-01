@@ -210,10 +210,10 @@ Fortran-lang Contributors
 
 ::::{grid} 6
 :gutter: 1
-{% for i in contributor %}
+{% for username in contributor %}
 
-:::{grid-item-card} [{{i}}](https://github.com/{{i}})
-:img-top: https://github.com/{{i}}.png?size=100
+:::{grid-item-card} [{{username}}](https://github.com/{{username}})
+:img-top: https://github.com/{{username}}.png?size=100
 :shadow: none
 :text-align: center
 :::
