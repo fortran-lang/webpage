@@ -206,36 +206,23 @@ discourse](https://fortran-lang.discourse.group/).
 Fortran-lang Contributors
 :::
 
-:::{div} sd-text-left sd-fs-4 sd-text-primary
-:::
+:::::{jinja} contributors
 
-::::::{jinja} contributors
-
-:::::{grid} 6
+::::{grid} 6
 :gutter: 1
-{% for j in contributor | batch(6, '&nbsp;') %}
+{% for i in contributor %}
 
-{% for i in j %}
-{% if i != '&nbsp;' %}
-
-::::{grid-item-card}
-:shadow: none
-
-:::{grid-item-card} [{{i}}]({{"https://github.com/"+i}})
-:shadow: none
+:::{grid-item-card} [{{i}}](https://github.com/{{i}})
 :img-top: https://github.com/{{i}}.png?size=100
 :shadow: none
 :text-align: center
 :::
+
+{% endfor %}
+
 ::::
 
-{% endif %}
-{% endfor %}
-{% endfor %}
-
 :::::
-
-::::::
 
 :::{toctree}
 :hidden:
