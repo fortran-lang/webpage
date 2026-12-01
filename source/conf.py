@@ -217,7 +217,9 @@ with data_files["fortran-tags"].open() as f:
     fortran_tags = json.load(f)
 with data_files["contributors"].open() as f:
     # Committed file, refreshed with `pixi run update-contributors`
-    contributors = {"contributor": yaml.safe_load(f)["contributors"]}
+    contributors = {
+        "contributor": [c["login"] for c in yaml.safe_load(f)["contributors"]]
+    }
 with data_files["fortran-categories"].open() as f:
     fortran_categories = yaml.safe_load(f)
 with data_files["intrinsics"].open() as f:
