@@ -37,6 +37,8 @@ pixi run update-contributors
 
 and commit the updated `data/contributors.yml`.
 The list of queried repositories is in `update_contributors.py`.
+Contributors are ordered by their total number of commits to the default
+branches of these repositories, as counted by GitHub; bots are skipped.
 
 Unauthenticated requests to the GitHub API are limited to 60 per hour.
 To avoid hitting this limit the script authenticates automatically if it finds a token:
