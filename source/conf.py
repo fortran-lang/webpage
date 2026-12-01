@@ -198,7 +198,7 @@ data_files = {
     "fortran-learn": pathlib.Path(root, "data", "fortran_learn.json"),
     "fortran-packages": pathlib.Path(root, "data", "fortran_package.json"),
     "fortran-tags": pathlib.Path(root, "data", "fortran_tags.json"),
-    "contributors": pathlib.Path(root, "data", "contributor.json"),
+    "contributors": pathlib.Path(root, "data", "contributors.yml"),
     "package-index": pathlib.Path(root, "data", "package_index.yml"),
     "fortran-categories": pathlib.Path(root, "data", "categories.yml"),
     "intrinsics": pathlib.Path(root, "data", "intrinsics.yml"),
@@ -216,7 +216,8 @@ with data_files["fortran-packages"].open() as f:
 with data_files["fortran-tags"].open() as f:
     fortran_tags = json.load(f)
 with data_files["contributors"].open() as f:
-    contributors = json.load(f)
+    # Committed file, refreshed with `pixi run update-contributors`
+    contributors = {"contributor": yaml.safe_load(f)["contributors"]}
 with data_files["fortran-categories"].open() as f:
     fortran_categories = yaml.safe_load(f)
 with data_files["intrinsics"].open() as f:
