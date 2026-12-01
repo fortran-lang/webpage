@@ -16,7 +16,7 @@ Fortran <br> High-performance parallel programming language
 Why Fortran?
 :::
 
-Despite being thought by many outside the community to be an archaic (or dead) language, Fortran is very much alive. In fact, _because_ it is the oldest programming language in active use, it underpins multi-decadal computational efforts in Earth sciences, material sciences, engineering, physics and chemistry. 
+Fortran is the oldest programming language in active use and it underpins multi-decadal computational efforts in Earth sciences, material sciences, engineering, physics and chemistry. 
 > If you use electricity, fly in an aircraft, take medication, rely on weather forecasts or are defended by (the threat) of modern weapons, you depend on Fortran. 
 > 
 > -- <cite>[fortranfuture](https://fortranfuture.github.io)</cite>
