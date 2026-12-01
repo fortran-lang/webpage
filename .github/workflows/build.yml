@@ -1,7 +1,8 @@
 # Github action to build sphinx site and commit to gh-pages branch
 #
-#  Every pull request is built to check that the site still builds.
-#  Pushes to main, the nightly schedule and manual runs also push the
+#  Every pull request is built in English only, to check that the site still
+#  builds and to publish a preview (see deploy_preview.yml). Pushes to main,
+#  the nightly schedule and manual runs build all languages and push the
 #  built site to the 'gh-pages' branch.
 #
 
@@ -42,23 +43,25 @@ jobs:
 
       # Uses the committed data/contributors.yml and makes no GitHub API
       # requests (`pixi run update-contributors` is run by hand instead).
+      # Pull requests build only English, which is much faster than all
+      # languages; translations are built by main.
       - name: Build page
-        run: pixi run build
+        env:
+          LANGUAGES: ${{ github.event_name == 'pull_request' && 'en' || '' }}
+        run: pixi run build $LANGUAGES
 
       - run: touch build/html/.nojekyll
 
       # For pull requests, deploy_preview.yml publishes the built site at
-      # https://fortran-lang.org/pr/<number>/. Only the English part (the site
-      # root without the translation subdirectories) is published: the full
-      # site is about 400 MB and a GitHub Pages site is limited to 1 GB.
+      # https://fortran-lang.org/pr/<number>/. Previews are English only: the
+      # full site is about 400 MB and a GitHub Pages site is limited to 1 GB.
       - name: Prepare preview
         if: github.event_name == 'pull_request'
         env:
           PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
-          translations=$(pixi run python -c "import yaml; print(' '.join(list(yaml.safe_load(open('data/languages.yml')).values())[1:]))")
           mkdir preview
-          rsync -a --exclude=.doctrees $(printf -- '--exclude=/%s ' $translations) build/html/ preview/html/
+          rsync -a --exclude=.doctrees build/html/ preview/html/
           echo "$PR_NUMBER" > preview/pr-number.txt
           du -sh preview/html
 
