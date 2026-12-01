@@ -47,6 +47,29 @@ jobs:
 
       - run: touch build/html/.nojekyll
 
+      # For pull requests, deploy_preview.yml publishes the built site at
+      # https://fortran-lang.org/pr/<number>/. Only the English part (the site
+      # root without the translation subdirectories) is published: the full
+      # site is about 400 MB and a GitHub Pages site is limited to 1 GB.
+      - name: Prepare preview
+        if: github.event_name == 'pull_request'
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          translations=$(pixi run python -c "import yaml; print(' '.join(list(yaml.safe_load(open('data/languages.yml')).values())[1:]))")
+          mkdir preview
+          rsync -a --exclude=.doctrees $(printf -- '--exclude=/%s ' $translations) build/html/ preview/html/
+          echo "$PR_NUMBER" > preview/pr-number.txt
+          du -sh preview/html
+
+      - name: Upload preview
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v7
+        with:
+          name: preview
+          path: preview
+          retention-days: 7
+
       - name: Create Bing authentification
         if: github.event_name != 'pull_request'
         run: |
@@ -63,5 +86,8 @@ jobs:
           branch: gh-pages
           folder: build/html
           clean: false
+          # Rebase instead of force-pushing, so that a preview deployed at the
+          # same time is not overwritten.
+          force: false
           git-config-email: 53436240+fortran-lang@users.noreply.github.com
           git-config-name: Fortran

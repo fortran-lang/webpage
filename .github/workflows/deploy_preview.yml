@@ -1,0 +1,105 @@
+# Github action to publish a preview of every pull request
+#
+#  build.yml builds each pull request without any write access (pull requests
+#  from forks never get it) and uploads the English part of the site as an
+#  artifact. When that build succeeds, this workflow copies the artifact to
+#  pr/<number>/ on the 'gh-pages' branch, which GitHub Pages serves at
+#  https://fortran-lang.org/pr/<number>/, and posts the link on the pull
+#  request. Every new commit to the pull request updates the preview and the
+#  comment. closePR.yml removes previews of closed pull requests.
+#
+#  This workflow runs the code from main, never the pull request's code: it
+#  only copies the built files, so it is safe to give it a write token.
+#
+
+name: Deploy PR Preview
+
+on:
+  workflow_run:
+    workflows: ["Sphinx Build"]
+    types: [completed]
+
+# Only the newest build of a pull request is worth deploying.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.workflow_run.head_repository.full_name }}-${{ github.event.workflow_run.head_branch }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success'
+    permissions:
+      actions: read # download the artifact from the build
+      contents: write # push to the gh-pages branch
+      pull-requests: write # comment with the preview link
+
+    steps:
+      # The deploy action needs a git repository to work in; this is main.
+      # It must run first, since it cleans the workspace.
+      - name: Checkout main
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Download preview
+        uses: actions/download-artifact@v8
+        with:
+          name: preview
+          path: preview
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      # The artifact was created by the pull request's build, so check that
+      # the number in it really is the pull request that was built. If the
+      # pull request got a new commit in the meantime, skip this deploy and
+      # let the build of the new commit deploy it.
+      - name: Check pull request
+        id: pr
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          number=$(cat preview/pr-number.txt)
+          if ! [[ "$number" =~ ^[0-9]+$ ]]; then
+            echo "::error::Invalid pull request number: $number"
+            exit 1
+          fi
+          pr_sha=$(gh api "repos/$REPO/pulls/$number" --jq .head.sha)
+          if [ "$pr_sha" != "$HEAD_SHA" ]; then
+            echo "Pull request #$number is now at $pr_sha, not $HEAD_SHA; skipping."
+            exit 0
+          fi
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy preview
+        if: steps.pr.outputs.number
+        uses: JamesIves/github-pages-deploy-action@v4.9.0
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: gh-pages
+          folder: preview/html
+          target-folder: pr/${{ steps.pr.outputs.number }}
+          # Remove files of the previous preview that are no longer built.
+          clean: true
+          # Rebase instead of force-pushing, so that other deploys made at
+          # the same time are not overwritten.
+          force: false
+          commit-message: "Preview of PR #${{ steps.pr.outputs.number }} at ${{ github.event.workflow_run.head_sha }}"
+          git-config-email: 53436240+fortran-lang@users.noreply.github.com
+          git-config-name: Fortran
+
+      - name: Comment with preview link
+        if: steps.pr.outputs.number
+        uses: marocchino/sticky-pull-request-comment@v3.0.5
+        with:
+          number_force: ${{ steps.pr.outputs.number }}
+          header: preview
+          message: |
+            Preview of this pull request: https://fortran-lang.org/pr/${{ steps.pr.outputs.number }}/
+
+            Built from ${{ github.event.workflow_run.head_sha }} (English pages only). It is updated with every new commit; GitHub Pages can take a minute or two to show the latest version.
