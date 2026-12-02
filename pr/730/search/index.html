@@ -65,8 +65,10 @@
       const scope = params.get("scope");
 
       if (scope === "packages") {
-        // Intercept Sphinx's search method to only show pages under packages/
-        if (typeof Search !== "undefined") {
+        // Intercept Sphinx's internal `_performSearch` method to restrict results to `packages/`.
+        // Sphinx has no public API for path-based result filtering; verified against pinned Sphinx==9.1.0
+        // (see requirements.txt), so check compatibility when upgrading Sphinx.
+        if (typeof Search !== "undefined" && typeof Search._performSearch === "function") {
           const origPerformSearch = Search._performSearch;
           Search._performSearch = function (...args) {
             const results = origPerformSearch.apply(this, args);
