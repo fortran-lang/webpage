@@ -39,6 +39,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
+  
     <script src="../_static/documentation_options.js?v=5eee97a6"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
@@ -58,6 +59,41 @@
   <script src="../_static/searchtools.js"></script>
   <script src="../_static/language_data.js"></script>
   <script src="../searchindex.js"></script>
+  <script>
+    (function () {
+      // Check if a scope parameter was passed in the URL
+      const params = new URLSearchParams(window.location.search);
+      const scope = params.get("scope");
+
+      if (scope === "packages") {
+        // Intercept Sphinx's internal `_performSearch` method to restrict results to `packages/`.
+        // Sphinx has no public API for path-based result filtering; verified against pinned Sphinx==9.1.0
+        // (see requirements.txt), so check compatibility when upgrading Sphinx.
+        if (typeof Search !== "undefined" && typeof Search._performSearch === "function") {
+          const origPerformSearch = Search._performSearch;
+          Search._performSearch = function (...args) {
+            const results = origPerformSearch.apply(this, args);
+            return results.filter((item) => {
+              // Sphinx result tuple: [docname, title, anchor, descr, score, filename, kind]
+              const [docname] = item;
+              return docname && docname.startsWith("packages/");
+            });
+          };
+        }
+
+        // Keep the scope parameter active for subsequent searches from the search bar
+        const form = document.querySelector("form.bd-search");
+        if (form && !form.querySelector('input[name="scope"]')) {
+          const input = document.createElement("input");
+          input.type = "hidden";
+          input.name = "scope";
+          input.value = "packages";
+          form.appendChild(input);
+        }
+      }
+    })();
+  </script>
+
     <link rel="canonical" href="https://fortran-lang.org/search/" />
     <link rel="index" title="索引" href="../genindex/" />
     <link rel="search" title="搜索" href="#" /> 
