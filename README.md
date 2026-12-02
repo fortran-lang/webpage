@@ -13,6 +13,42 @@
 
 ## Setup
 
+### Build fortran-lang.org site with pixi
+
+With [pixi](https://pixi.sh) installed, all dependencies (Python, Sphinx,
+`gfortran`, ...) are installed automatically into a local environment:
+
+```sh
+pixi run build        # build all languages into build/html
+pixi run build en     # build only the given language(s)
+pixi run serve        # preview at http://localhost:8000
+```
+
+### Update the contributor list
+
+The contributors shown on the [community page](https://fortran-lang.org/community)
+are stored in `data/contributors.yml`, which is committed to the repository.
+The build only reads this file and never queries GitHub.
+To refresh it from the GitHub API, run
+
+```sh
+pixi run update-contributors
+```
+
+and commit the updated `data/contributors.yml`.
+The list of queried repositories is in `update_contributors.py`.
+Contributors are ordered by their total number of commits to the default
+branches of these repositories, as counted by GitHub; bots are skipped.
+
+Unauthenticated requests to the GitHub API are limited to 60 per hour.
+To avoid hitting this limit the script authenticates automatically if it finds a token:
+
+- If the [GitHub CLI](https://cli.github.com/) is logged in (`gh auth login`),
+  its token is used via `gh auth token`; no further setup is needed.
+- Otherwise set the `GITHUB_TOKEN` (or `GH_TOKEN`) environment variable to a
+  [personal access token](https://github.com/settings/tokens).
+  No scopes are needed, since only public data is read.
+
 ### Build fortran-lang.org site (Sphinx Version)
 
 This assumes that you already have a recent version of python.

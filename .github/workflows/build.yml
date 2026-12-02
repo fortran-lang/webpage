@@ -1,6 +1,9 @@
 # Github action to build sphinx site and commit to gh-pages branch
 #
-#  Built site is pushed to 'gh-pages' branch
+#  Every pull request is built in English only, to check that the site still
+#  builds and to publish a preview (see deploy_preview.yml). Pushes to main,
+#  the nightly schedule and manual runs build all languages and push the
+#  built site to the 'gh-pages' branch.
 #
 
 name: Sphinx Build
@@ -9,45 +12,69 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+  pull_request:
   schedule:
     - cron: "0 3 * * *"
+
+# A new push to a pull request makes its previous build pointless, so cancel
+# it. Builds of main are never cancelled, so that every deploy finishes.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
-    strategy:
-      matrix:
-        gcc: [10]
-
     steps:
       - name: Checkout page source
         uses: actions/checkout@v7
 
-      - name: Setup Python
-        uses: actions/setup-python@v7
+      # Installs Python, Sphinx, gfortran, ... from pixi.lock. Fails if
+      # pixi.lock is out of date with pixi.toml.
+      - name: Setup pixi
+        uses: prefix-dev/setup-pixi@v0.11.3
         with:
-          python-version: "3.13"
-
-      - name: Setup Fortran compiler
-        uses: fortran-lang/setup-fortran@v1.10.0
-        id: setup-fortran
-        with:
-          compiler: gcc
-          version: 10
-
-      - name: Install sphinx
-        run: pip3 install --user -r requirements.txt
+          locked: true
+          cache: true
 
       - name: Empty data folder
         run: rm -f data/*.json
 
+      # Uses the committed data/contributors.yml and makes no GitHub API
+      # requests (`pixi run update-contributors` is run by hand instead).
+      # Pull requests build only English, which is much faster than all
+      # languages; translations are built by main.
       - name: Build page
-        run: python3 build.py
+        env:
+          LANGUAGES: ${{ github.event_name == 'pull_request' && 'en' || '' }}
+        run: pixi run build $LANGUAGES
 
       - run: touch build/html/.nojekyll
 
+      # For pull requests, deploy_preview.yml publishes the built site at
+      # https://fortran-lang.org/pr/<number>/. Previews are English only: the
+      # full site is about 400 MB and a GitHub Pages site is limited to 1 GB.
+      - name: Prepare preview
+        if: github.event_name == 'pull_request'
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          mkdir preview
+          rsync -a --exclude=.doctrees build/html/ preview/html/
+          echo "$PR_NUMBER" > preview/pr-number.txt
+          du -sh preview/html
+
+      - name: Upload preview
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v7
+        with:
+          name: preview
+          path: preview
+          retention-days: 7
+
       - name: Create Bing authentification
+        if: github.event_name != 'pull_request'
         run: |
           echo > build/html/BingSiteAuth.xml \
             "<?xml version=\"1.0\"?><users><user>${{ env.BING_TOKEN }}</user></users>"
@@ -55,11 +82,15 @@ jobs:
           BING_TOKEN: ${{ secrets.BING_TOKEN }}
 
       - name: Deploy documentation sphinx
+        if: github.event_name != 'pull_request'
         uses: JamesIves/github-pages-deploy-action@v4.9.0
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           branch: gh-pages
           folder: build/html
           clean: false
+          # Rebase instead of force-pushing, so that a preview deployed at the
+          # same time is not overwritten.
+          force: false
           git-config-email: 53436240+fortran-lang@users.noreply.github.com
           git-config-name: Fortran
