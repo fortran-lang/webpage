@@ -53,9 +53,11 @@ jobs:
 
       - run: touch build/html/.nojekyll
 
-      # For pull requests, deploy_preview.yml publishes the built site at
-      # https://fortran-lang.org/pr/<number>/. Previews are English only: the
-      # full site is about 400 MB and a GitHub Pages site is limited to 1 GB.
+      # For pull requests, deploy_preview.yml publishes the built site in the
+      # fortran-lang/webpage-previews repository, served at
+      # https://fortran-lang.github.io/webpage-previews/pr/<number>/.
+      # Previews are English only, and every page is marked "noindex" so that
+      # search engines do not list previews as copies of fortran-lang.org.
       - name: Prepare preview
         if: github.event_name == 'pull_request'
         env:
@@ -63,6 +65,8 @@ jobs:
         run: |
           mkdir preview
           rsync -a --exclude=.doctrees build/html/ preview/html/
+          find preview/html -name '*.html' -exec \
+            sed -i 's|<head>|<head><meta name="robots" content="noindex">|' {} +
           echo "$PR_NUMBER" > preview/pr-number.txt
           du -sh preview/html
 
@@ -90,8 +94,8 @@ jobs:
           branch: gh-pages
           folder: build/html
           clean: false
-          # Rebase instead of force-pushing, so that a preview deployed at the
-          # same time is not overwritten.
+          # Rebase instead of force-pushing, so that other commits pushed to
+          # gh-pages at the same time are not overwritten.
           force: false
           git-config-email: 53436240+fortran-lang@users.noreply.github.com
           git-config-name: Fortran

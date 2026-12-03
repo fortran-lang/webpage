@@ -3,13 +3,20 @@
 #  build.yml builds each pull request without any write access (pull requests
 #  from forks never get it) and uploads the English part of the site as an
 #  artifact. When that build succeeds, this workflow copies the artifact to
-#  pr/<number>/ on the 'gh-pages' branch, which GitHub Pages serves at
-#  https://fortran-lang.org/pr/<number>/, and posts the link on the pull
-#  request. Every new commit to the pull request updates the preview and the
-#  comment. closePR.yml removes previews of closed pull requests.
+#  pr/<number>/ in the fortran-lang/webpage-previews repository, which GitHub
+#  Pages serves at https://fortran-lang.github.io/webpage-previews/pr/<number>/,
+#  and posts the link on the pull request. Every new commit to the pull request
+#  updates the preview and the comment. A workflow in webpage-previews removes
+#  previews of closed pull requests.
+#
+#  Previews are served from a separate domain so that the code of a pull
+#  request can never run on fortran-lang.org.
 #
 #  This workflow runs the code from main, never the pull request's code: it
-#  only copies the built files, so it is safe to give it a write token.
+#  only copies the built files. It pushes with a deploy key that can write only
+#  to webpage-previews, stored as the secret PREVIEWS_DEPLOY_KEY in the
+#  'previews' environment, which only main can use. It has no write access to
+#  this repository.
 #
 
 name: Deploy PR Preview
@@ -32,9 +39,10 @@ jobs:
     if: >-
       github.event.workflow_run.event == 'pull_request' &&
       github.event.workflow_run.conclusion == 'success'
+    environment: previews # holds PREVIEWS_DEPLOY_KEY
     permissions:
       actions: read # download the artifact from the build
-      contents: write # push to the gh-pages branch
+      contents: read # check out main
       pull-requests: write # comment with the preview link
 
     steps:
@@ -80,8 +88,9 @@ jobs:
         if: steps.pr.outputs.number
         uses: JamesIves/github-pages-deploy-action@v4.9.0
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          branch: gh-pages
+          ssh-key: ${{ secrets.PREVIEWS_DEPLOY_KEY }}
+          repository-name: fortran-lang/webpage-previews
+          branch: main
           folder: preview/html
           target-folder: pr/${{ steps.pr.outputs.number }}
           # Remove files of the previous preview that are no longer built.
@@ -100,6 +109,6 @@ jobs:
           number_force: ${{ steps.pr.outputs.number }}
           header: preview
           message: |
-            Preview of this pull request: https://fortran-lang.org/pr/${{ steps.pr.outputs.number }}/
+            Preview of this pull request: https://fortran-lang.github.io/webpage-previews/pr/${{ steps.pr.outputs.number }}/
 
             Built from ${{ github.event.workflow_run.head_sha }} (English pages only). It is updated with every new commit; GitHub Pages can take a minute or two to show the latest version.
