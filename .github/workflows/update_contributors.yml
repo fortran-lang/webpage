@@ -1,0 +1,70 @@
+# GitHub action to refresh data/contributors.yml periodically
+#
+#  Runs `pixi run update-contributors` once a week (and on manual dispatch),
+#  commits any changes to data/contributors.yml on main, and triggers the Sphinx
+#  build workflow to regenerate and deploy the site.
+#
+
+name: Update Contributors
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Weekly on Monday at 02:00 UTC
+    - cron: "0 2 * * 1"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # commit and push updated data/contributors.yml
+      actions: write # dispatch build.yml to regenerate the site
+
+    steps:
+      - name: Checkout page source
+        uses: actions/checkout@v7
+
+      # Installs Python and dependencies from pixi.lock.
+      - name: Setup pixi
+        uses: prefix-dev/setup-pixi@v0.11.3
+        with:
+          locked: true
+          cache: true
+
+      # Authenticate with GITHUB_TOKEN so GitHub API requests are not limited
+      # to 60 unauthenticated requests per hour.
+      - name: Update contributor list
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: pixi run update-contributors
+
+      - name: Commit and push updated contributors
+        id: commit
+        run: |
+          if git diff --quiet data/contributors.yml; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No changes to data/contributors.yml."
+            exit 0
+          fi
+          git config user.name "Fortran"
+          git config user.email "53436240+fortran-lang@users.noreply.github.com"
+          git add data/contributors.yml
+          git commit -m "Update contributors list"
+          git pull --rebase
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # Pushes made with GITHUB_TOKEN do not trigger `on: push` workflows, so
+      # dispatch build.yml explicitly when data/contributors.yml changed on main.
+      - name: Regenerate webpage
+        if: steps.commit.outputs.changed == 'true' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run build.yml --ref main
