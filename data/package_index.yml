@@ -1,29 +1,32 @@
 # Fields for github projects:
-#  'name'        (mandatory)
-#  'github'      (mandatory) format: <user>/<repo>
-#  'description' (mandatory) single line description
-#  'categories'  (mandatory)
-#  'tags'        (optional) used for searching. Don't include category name here.
-#  'license'     (optional) override automatic github license. Mandatory if automatic detection fails.
-#  'version'     (optional) override automatic github version. Set to 'none' to hide.
+#  'name'          (mandatory)
+#  'github'        (mandatory) format: <user>/<repo>
+#  'description'   (mandatory) single line description
+#  'categories'    (mandatory)
+#  'tags'          (optional) used for searching. Don't include category name here.
+#  'license'       (optional) override automatic github license. Mandatory if automatic detection fails.
+#  'version'       (optional) override automatic github version. Set to 'none' to hide.
+#  'build-system'  (optional) specify a system for building the indexed package.
 #
 # Fields for gitlab projects:
-#  'name'        (mandatory)
-#  'gitlab'      (mandatory) format: <user>/<repo>
-#  'description' (mandatory) single line description
-#  'categories'  (mandatory)
-#  'tags'        (optional) used for searching. Don't include category name here.
-#  'license'     (optional) override automatic gitlab license. Mandatory if automatic detection fails.
-#  'version'     (optional) override automatic gitlab version. Set to 'none' to hide.
+#  'name'          (mandatory)
+#  'gitlab'        (mandatory) format: <user>/<repo>
+#  'description'   (mandatory) single line description
+#  'categories'    (mandatory)
+#  'tags'          (optional) used for searching. Don't include category name here.
+#  'license'       (optional) override automatic gitlab license. Mandatory if automatic detection fails.
+#  'version'       (optional) override automatic gitlab version. Set to 'none' to hide.
+#  'build-system'  (optional) specify a system for building the indexed package.
 #
 # Fields for non github projects:
-#  'name'        (mandatory)
-#  'url'         (mandatory)
-#  'license'     (mandatory)
-#  'description' (mandatory) single line description
-#  'categories'  (mandatory)
-#  'tags'        (optional) used for searching. Don't include category name here.
-#  'version'     (optional)
+#  'name'          (mandatory)
+#  'url'           (mandatory)
+#  'license'       (mandatory)
+#  'description'   (mandatory) single line description
+#  'categories'    (mandatory)
+#  'tags'          (optional) used for searching. Don't include category name here.
+#  'version'       (optional)
+#  'build-system'  (optional) specify a system for building the indexed package.
 #
 # Browsable category names (lowercase!):
 #   'numerical', 'libraries', 'scientific', 'examples', 'programming'
@@ -45,7 +48,7 @@
   description: Functional programming for modern Fortran
   categories: libraries
   tags: functional filter fold map
-  build-systems: fpm
+  build-systems: fpm cmake
 
 - name: fortran-utils
   github: certik/fortran-utils
@@ -53,6 +56,7 @@
   categories: libraries io
   tags: constants types sorting mesh spline ppm hdf5 lapack
   version: none
+  build-systems: cmake
 
 - name: General-Purpose Fortran
   github: urbanjost/general-purpose-fortran
@@ -67,21 +71,21 @@
   categories: libraries
   tags: command-line argument-parser
   license: GPL-3.0
-  build-systems: fpm
+  build-systems: fpm cmake make
 
 - name: Fortran Standard Library (stdlib)
   github: fortran-lang/stdlib
   description: A community driven and agreed upon de facto standard library for Fortran
   categories: libraries
   version: none
-  build-systems: fpm
+  build-systems: fpm cmake
 
 - name: coretran
   github: leonfoks/coretran
   description: Core fortran routines and object-oriented classes for sorting, kD-Trees, and other algorithms to handle scientific data and concepts
   categories: libraries strings data-types programming
   tags: dynamic-array formatting debugging error-handling kdtree sorting random binary-search string testing timing
-  build-systems: fpm
+  build-systems: fpm cmake
 
 - name: M_CLI
   github: urbanjost/M_CLI
@@ -118,6 +122,7 @@
   description: Package for producing pointwise and multigroup nuclear cross sections and related quantities from evaluated nuclear data in the ENDF format
   categories: libraries
   license: BSD-3-Clause
+  build-systems: cmake
 
 # --- Interfaces ---
 
@@ -126,13 +131,14 @@
   description: Fortran Keras Bridge - A two-way deep learning bridge between Keras and Fortran
   categories: interfaces numerical scientific
   tags: deep-learning data-science machine-learning neural-networks
+  build-systems: cmake
 
 - name: neural-fortran
   github: modern-fortran/neural-fortran
   description: A parallel neural net microframework.
   categories: numerical scientific
   tags: coarray machine-learning deep-learning
-  build-systems: fpm
+  build-systems: fpm cmake
 
 - name: fiats
   github: berkeleylab/fiats
@@ -148,6 +154,7 @@
   tags: machine-learning deep-learning high-performance-computing
   license: MIT
   version: v1.2
+  build-systems: cmake
 
 - name: TorchFort
   github: NVIDIA/TorchFort
@@ -155,6 +162,7 @@
   categories: interfaces numerical scientific
   tags: machine-learning deep-learning high-performance-computing
   license: Apache-2.0
+  build-systems: cmake
 
 - name: ENNUF
   github: MetOffice/ennuf
@@ -169,7 +177,7 @@
   categories: interfaces numerical scientific
   tags: machine-learning deep-learning
   license: MIT
-  build-systems: fpm
+  build-systems: fpm cmake
 
 - name: eophis
   github: IGE-OPERA/eophis
@@ -184,6 +192,7 @@
   categories: interfaces numerical scientific
   tags: machine-learning deep-learning high-performance-computing
   license: BSD-2-Clause
+  build-systems: make
 
 - name: forpy
   github: ylikx/forpy
@@ -197,6 +206,7 @@
   description: Library for running an embedded Lua interpreter
   categories: interfaces
   tags: lua
+  build-systems: make
 
 - name: LuaF
   url: https://chiselapp.com/user/vadimz/repository/luaf/
@@ -212,6 +222,7 @@
   categories: interfaces io
   tags: lua configuration
   license: MIT
+  build-systems: make
 
 - name: fortran-curl
   github: interkosmos/fortran-curl
@@ -219,7 +230,7 @@
   categories: interfaces
   tags: curl gopher ftp http https imap libcurl mqtt smtp
   license: ISC
-  build-systems: fpm
+  build-systems: fpm make
 
 - name: fortran-lmdb
   github: interkosmos/fortran-lmdb
@@ -227,7 +238,7 @@
   categories: interfaces
   tags: database
   license: ISC
-  build-systems: fpm
+  build-systems: fpm make
 
 - name: fortran-lua53
   github: interkosmos/fortran-lua53
@@ -235,7 +246,7 @@
   categories: interfaces
   tags: lua
   license: ISC
-  build-systems: fpm
+  build-systems: fpm make
 
 - name: fortran-lua54
   github: interkosmos/fortran-lua54
@@ -243,7 +254,7 @@
   categories: interfaces
   tags: lua
   license: ISC
-  build-systems: fpm
+  build-systems: fpm make
 
 - name: fortran-modbus
   github: interkosmos/fortran-modbus
@@ -251,7 +262,7 @@
   categories: interfaces
   tags: modbus
   license: ISC
-  build-systems: fpm
+  build-systems: fpm make
 
 - name: fortran-ncurses
   github: interkosmos/fortran-ncurses
@@ -259,7 +270,7 @@
   categories: interfaces
   tags: ncurses
   license: ISC
-  build-systems: fpm
+  build-systems: fpm make
 
 - name: fortran-sqlite3
   github: interkosmos/fortran-sqlite3
@@ -267,7 +278,7 @@
   categories: interfaces
   tags: sql sqlite database
   license: ISC
-  build-systems: fpm
+  build-systems: fpm make
 
 - name: fortran-tcl86
   github: interkosmos/fortran-tcl86
@@ -275,7 +286,7 @@
   categories: interfaces
   tags: tcl tk gui
   license: ISC
-  build-systems: fpm
+  build-systems: fpm make
 
 - name: fortran-unix
   github: interkosmos/fortran-unix
@@ -283,7 +294,7 @@
   categories: interfaces
   tags: unix linux freebsd os posix system
   license: ISC
-  build-systems: fpm
+  build-systems: fpm make
 
 - name: fortran-xmpp
   github: interkosmos/fortran-xmpp
@@ -291,7 +302,7 @@
   categories: interfaces
   tags: xmpp jabber libstrophe
   license: ISC
-  build-systems: fpm
+  build-systems: fpm make
 
 - name: fortran-zlib
   github: interkosmos/fortran-zlib
@@ -299,7 +310,7 @@
   categories: interfaces
   tags: zlib compression deflate
   license: ISC
-  build-systems: fpm
+  build-systems: fpm make
 
 - name: fortran-zstd
   github: interkosmos/fortran-zstd
@@ -307,13 +318,14 @@
   categories: interfaces
   tags: zstd compression
   license: ISC
-  build-systems: fpm
+  build-systems: fpm make
 
 - name: tcp-client-server
   github: modern-fortran/tcp-client-server
   description: A minimal Fortran TCP client and server demonstrating C interoperability
   categories: interfaces examples
   version: none
+  build-systems: make
 
 - name: clfortran
   github: cass-support/clfortran
@@ -322,6 +334,7 @@
   tags: gpu compute accelerator
   version: none
   license: GPL-3.0
+  build-systems: make
 
 - name: M_ncurses
   github: urbanjost/M_ncurses
@@ -351,6 +364,7 @@
   description: A module library which wraps calls to the OpenCL runtime API with a higher abstraction level
   categories: interfaces
   tags: gpu compute accelerator
+  build-systems: make
 
 - name: fortyxima
   url: https://bitbucket.org/aradi/fortyxima/src/develop/
@@ -374,18 +388,21 @@
   description: A thin wrapper around the SQLite library
   categories: interfaces
   tags: sql database
+  build-systems: fpm
 
 - name: mpifx
   github: dftbplus/mpifx
   description: Modern Fortran wrappers around MPI routines
   categories: interfaces
   tags: mpi fypp
+  build-systems: cmake
 
 - name: scalapackfx
   github: dftbplus/scalapackfx
   description: Modern Fortran wrappers around ScaLAPACK routines
   categories: interfaces
   tags: mpi fypp pblas blacs
+  build-systems: cmake
 
 - name: ELSI
   gitlab: elsi_project/elsi_interface
@@ -393,18 +410,21 @@
   categories: interfaces
   tags: electronic-structure mpi gpu
   license: BSD-3-Clause
+  build-systems: cmake
 
 - name: flibcpp
   github: swig-fortran/flibcpp
   description: Fortran bindings to the C++ Standard Library
   categories: interfaces
   tags: cpp
+  build-systems: cmake
 
 - name: arrayfire-fortran
   github: arrayfire/arrayfire-fortran
   description: Fortran binding to the ArrayFire general purpose GPU library
   categories: interfaces
   tags: cpp gpu opencl
+  build-systems: make
 
 - name: librsb
   url: http://librsb.sourceforge.net/
@@ -420,6 +440,7 @@
   categories: interfaces scientific
   tags: cpp c python julia matlab rust mpi
   license: LGPL-3.0
+  build-systems: cmake
 
 # --- Compilers and runtime libraries
 
@@ -429,12 +450,14 @@
   categories: programming
   tags: hip rocm
   license: MITx11
+  build-systems: cmake
 
 - name: OpenCoarrays
   github: sourceryinstitute/OpenCoarrays
   description: A parallel runtime library using MPI to support gfortran's multi-image features
   categories: libraries
   tags: mpi gfortran parallel-runtime-library coarray
+  build-systems: cmake
 
 - name: caffeine
   github: berkeleylab/caffeine
@@ -478,6 +501,7 @@
   description: A Fortran testing framework written using functional programming principles.
   categories: programming
   tags: testing assertions
+  build-systems: fpm cmake
 
 - name: pFUnit
   github: Goddard-Fortran-Ecosystem/pFUnit
@@ -485,6 +509,7 @@
   categories: programming
   tags: testing
   license: NASA-1.3
+  build-systems: cmake
 
 - name: test-drive
   github: fortran-lang/test-drive
@@ -493,7 +518,7 @@
   tags: testing
   version: 0.5.0
   license: MIT AND Apache-2.0
-  build-systems: fpm
+  build-systems: fpm cmake
 
 - name: setup-fortran
   github: fortran-lang/setup-fortran
@@ -506,6 +531,7 @@
   description: Errors and logging for fortran
   categories: programming
   tags: error-handling logging
+  build-systems: fpm
 
 - name: fytest
   url: https://bitbucket.org/aradi/fytest/src/develop/
@@ -535,7 +561,7 @@
   tags: automatic-differentiation
   license: MIT
   version: 0.1.4
-  build-systems: fpm
+  build-systems: fpm cmake
 
 - name: Enzyme
   github: EnzymeAD/Enzyme
@@ -543,6 +569,7 @@
   categories: programming
   tags: automatic-differentiation llvm-flang
   license: Apache-2.0 with LLVM exceptions
+  build-systems: fpm
 
 - name: camfort
   github: camfort/camfort
@@ -585,6 +612,7 @@
   description: generate Fortran and Python wrappers for C and C++ libraries
   categories: programming
   tags: interface-generator cpp
+  build-systems: make
 
 - name: SWIG-Fortran
   github: swig-fortran/swig
@@ -592,6 +620,7 @@
   categories: programming
   tags: interface-generator cpp
   license: GPL-3.0
+  build-systems: cmake
 
 - name: f90wrap
   github: jameskermode/f90wrap
@@ -613,7 +642,7 @@
   description: Comprehensive error handling framework for Modern Fortran
   categories: programming
   tags: error-handling logging fpm
-  build-systems: fpm
+  build-systems: fpm cmake
 
 - name: PSyclone
   github: stfc/PSyclone
@@ -634,6 +663,7 @@
   categories: programming
   tags: parser
   license: MIT
+  build-systems: cmake make
 
 - name: julienne
   github: berkeleylab/julienne
@@ -660,6 +690,7 @@
   tags: resizable-array container linked-list hash-map regex string shared-pointer
   version: none
   license: LGPL-3.0-or-later
+  build-systems: make
 
 - name: gFTL
   github: Goddard-Fortran-Ecosystem/gFTL
@@ -667,6 +698,7 @@
   categories: data-types
   tags: container template
   license: Apache-2.0
+  build-systems: cmake
 
 - name: gFTL-shared
   github: Goddard-Fortran-Ecosystem/gFTL-shared
@@ -674,6 +706,7 @@
   categories: data-types
   tags: container template
   license: Apache-2.0
+  build-systems: cmake
 
 - name: PENF
   github: szaghi/PENF
@@ -681,6 +714,7 @@
   categories: data-types numerical
   tags: kinds integer real ieee floating-point precision
   license: GPL-3.0
+  build-systems: fpm cmake make
 
 - name: M_time
   github: urbanjost/M_time
@@ -695,6 +729,7 @@
   description: Variable and type-free dictionary
   categories: data-types
   tags: hash-table
+  build-systems: cmake make
 
 - name: kdtree2
   github: jmhodges/kdtree2
@@ -710,6 +745,7 @@
   tags: day year month calendar weekday clock
   license: MIT
   version: none
+  build-systems: fpm cmake
 
 - name: qContainers
   github: darmar-lt/qcontainers
@@ -718,12 +754,14 @@
   tags: qlibc tree hash-table linked-list vector dynamic-array unique-set
   license: BSD-2-Clause
   version: none
+  build-systems: cmake
 
 - name: Lookup Table Fortran
   github: jannisteunissen/lookup_table_fortran
   description: Linear lookup table implemented in modern Fortran
   categories: data-types
   version: none
+  build-systems: make
 
 - name: FyCollections
   url: https://bitbucket.org/aradi/fycollections/src/develop/
@@ -739,6 +777,7 @@
   categories: strings
   tags: split join basename search concat
   license: GPL-3.0
+  build-systems: fpm cmake make
 
 - name: M_strings
   github: urbanjost/M_strings
@@ -752,12 +791,14 @@
   gitlab: everythingfunctional/strff
   description: Strings for Fortran - A library of string functions for Fortran.
   categories: strings
+  build-systems: fpm cmake
 
 - name: iso_varying_string
   gitlab: everythingfunctional/iso_varying_string
   description: Implementation of the Fortran ISO_VARYING_STRING module in accordance with the standard
   categories: strings
   tags: varying-length-string
+  build-systems: fpm cmake
 
 - name: fortran-pcre2
   github: interkosmos/fortran-pcre2
@@ -765,7 +806,7 @@
   categories: strings interfaces
   tags: pcre pcre2 regex
   license: ISC
-  build-systems: fpm
+  build-systems: fpm make
 
 - name: fortran-regex
   github: perazz/fortran-regex
@@ -807,6 +848,7 @@
   tags: json high-performance-computing
   license: BSD-3-Clause
   version: none
+  build-systems: cmake
 
 - name: pFlogger
   github: Goddard-Fortran-Ecosystem/pFlogger
@@ -814,6 +856,7 @@
   categories: io
   tags: logging mpi
   license: NASA-1.3
+  build-systems: cmake
 
 - name: json-fortran
   github: jacobwilliams/json-fortran
@@ -821,7 +864,7 @@
   categories: io
   tags: json
   license: BSD-3-Clause
-  build-systems: fpm
+  build-systems: fpm cmake
 
 - name: VTKFortran
   github: szaghi/VTKFortran
@@ -829,6 +872,7 @@
   categories: io
   license: GPL-3.0
   version: none
+  build-systems: fpm cmake
 
 - name: netCDF-Fortran
   github: Unidata/netcdf-fortran
@@ -836,6 +880,7 @@
   categories: io
   tags: netcdf
   license: BSD-3-Clause AND Apache-2.0
+  build-systems: cmake
 
 - name: fox
   github: andreww/fox
@@ -843,6 +888,7 @@
   categories: io
   license: BSD-3-Clause
   version: none
+  build-systems: cmake make
 
 - name: FEconv
   github: victorsndvg/FEconv
@@ -856,14 +902,14 @@
   description: Simple, robust, thin HDF5 polymorphic read/write interface
   categories: io
   tags: hdf5
-  build-systems: fpm
+  build-systems: fpm cmake
 
 - name: nc4fortran
   github: geospace-code/nc4fortran
   description: Object-oriented interface for NetCDF4 in Fortran
   categories: io
   tags: netcdf
-  build-systems: fpm
+  build-systems: fpm cmake
 
 - name: fortran-csv-module
   github: jacobwilliams/fortran-csv-module
@@ -871,7 +917,7 @@
   categories: io
   tags: csv
   license: BSD-3-Clause
-  build-systems: fpm
+  build-systems: fpm cmake
 
 - name: M_IO
   github: urbanjost/M_io
@@ -887,12 +933,14 @@
   description: Routines for building JSON structures in Fortran
   categories: io
   tags: json
+  build-systems: fpm
 
 - name: NPY for Fortran
   github: MRedies/NPY-for-Fortran
   description: Allows saving numerical Fortran arrays in Numpy's .npy or .npz format
   categories: io
   tags: python
+  build-systems: cmake
 
 - name: FiNeR
   github: szaghi/FiNeR
@@ -900,18 +948,21 @@
   categories: io
   tags: configuration
   license: GPL-3.0
+  build-systems: fpm cmake
 
 - name: config_fortran
   github: jannisteunissen/config_fortran
   description: Configuration file parser for Fortran
   categories: io
   version: none
+  build-systems: make
 
 - name: parff
   gitlab: everythingfunctional/parff
   description: The foundations of a functional style parser combinator library
   categories: io
   tags: parser
+  build-systems: fpm
 
 - name: Serialbox
   github: GridTools/serialbox
@@ -919,6 +970,7 @@
   categories: io
   tags: validation
   license: BSD-2-Clause
+  build-systems: cmake
 
 - name: toml-f
   github: toml-f/toml-f
@@ -926,7 +978,7 @@
   categories: io
   tags: toml
   license: "Apache-2.0 OR MIT"
-  build-systems: fpm
+  build-systems: fpm cmake
 
 - name: os
   github: MarDiehl/stdlib_os
@@ -934,6 +986,7 @@
   categories: io
   tags: file c-interface directory access
   license: MIT
+  build-systems: cmake
 
 - name: parquet-fortran
   github: etempel/parquet-fortran
@@ -941,6 +994,7 @@
   categories: io
   tags: parquet arrow columnar
   license: BSD-3-Clause
+  build-systems: fpm
 
 - name: IO-Fortran-Library
   github: acbbullock/IO-Fortran-Library
@@ -987,20 +1041,21 @@
   categories: graphics interfaces
   tags: animation plot surface contour
   license: MIT
-  build-systems: fpm
+  build-systems: fpm make
 
 - name: gtk-fortran
   github: vmagnin/gtk-fortran
   description: A cross-platform library to build Graphical User Interfaces (GUI)
   categories: graphics interfaces
   tags: gui gtk
-  build-systems: fpm
+  build-systems: fpm cmake
 
 - name: M_draw
   github: urbanjost/M_draw
   description: Low-level vector graphics library
   categories: graphics
   version: none
+  build-systems: fpm
 
 - name: fortran-grace
   github: interkosmos/fortran-grace
@@ -1008,7 +1063,7 @@
   categories: graphics interfaces
   tags: grace xmgrace
   license: ISC
-  build-systems: fpm
+  build-systems: fpm make
 
 - name: fortran-motif
   github: interkosmos/fortran-motif
@@ -1016,7 +1071,7 @@
   categories: graphics interfaces
   tags: x11 gui unix
   license: ISC
-  build-systems: fpm
+  build-systems: fpm make
 
 - name: fortran-raylib
   github: interkosmos/fortran-raylib
@@ -1024,7 +1079,7 @@
   categories: graphics interfaces
   tags: graphics opengl games
   license: ISC
-  build-systems: fpm
+  build-systems: fpm make
 
 - name: fortran-sdl2
   github: interkosmos/fortran-sdl2
@@ -1032,7 +1087,7 @@
   categories: graphics interfaces
   tags: graphics opengl games
   license: ISC
-  build-systems: fpm
+  build-systems: fpm make
 
 - name: fortran-xlib
   github: interkosmos/fortran-xlib
@@ -1040,7 +1095,7 @@
   categories: graphics interfaces
   tags: x11 xlib gui mandelbrot raycast wireframe
   license: ISC
-  build-systems: fpm
+  build-systems: fpm make
 
 - name: Illustrate
   github: ccsb-scripps/illustrate
@@ -1056,6 +1111,7 @@
   description: Optimized BLAS library based on GotoBLAS2
   categories: numerical
   tags: blas linear-algebra
+  build-systems: cmake make
 
 - name: LAPACK
   github: Reference-LAPACK/lapack
@@ -1063,6 +1119,7 @@
   categories: numerical
   tags: blas linear-algebra
   license: BSD-3-Clause
+  build-systems: cmake make
 
 - name: PROPACK
   url: http://sun.stanford.edu/~rmunk/PROPACK/
@@ -1084,6 +1141,7 @@
   github: SLICOT/SLICOT-Reference
   description: A Fortran subroutines library for systems and control
   categories: numerical scientific
+  build-systems: fpm cmake make
 
 - name: ElmerFEM
   github: ElmerCSC/elmerfem
@@ -1092,6 +1150,7 @@
   tags: partial-differential-equation finite-element
   license: GPL-2.0
   version: none
+  build-systems: cmake
 
 - name: fortranlib
   github: astrofrog/fortranlib
@@ -1105,6 +1164,7 @@
   description: A Fortran-95/Python library that can be used to perform spherical harmonic transforms
   categories: numerical
   tags: spectral-analysis slepian-functions gravitational magnetic-field openmp
+  build-systems: fpm make
 
 - name: ARPACK
   github: opencollab/arpack-ng
@@ -1113,6 +1173,7 @@
   tags: eigenvalue eigenvector singular-value-decomposition
   license: BSD-3-Clause
   version: none
+  build-systems: cmake
 
 - name: ParaMonte
   github: cdslaborg/paramonte
@@ -1120,6 +1181,7 @@
   categories: numerical
   tags: parallel mpi coarray monte-carlo markov-chain-monte-carlo c cpp matlab python statistics bayesian stochastic optimization sampling integration machine-learning
   version: 1.0.0
+  build-systems: cmake
 
 - name: bspline-fortran
   github: jacobwilliams/bspline-fortran
@@ -1127,7 +1189,7 @@
   categories: numerical
   tags: spline interpolation extrapolation integration
   license: BSD-3-Clause
-  build-systems: fpm
+  build-systems: fpm cmake
 
 - name: PCHIP
   github: jacobwilliams/PCHIP
@@ -1151,6 +1213,7 @@
   categories: numerical
   tags: ordinary-differential-equation partial-differential-equation euler runge-kutta
   license: GPL-3.0
+  build-systems: fpm
 
 - name: ddeabm
   github: jacobwilliams/ddeabm
@@ -1174,6 +1237,7 @@
   categories: numerical
   tags: ordinary-differential-equation runge-kutta
   license: Apache-2.0
+  build-systems: fpm cmake
 
 - name: ODEPACK
   url: https://computing.llnl.gov/projects/odepack/software
@@ -1186,24 +1250,28 @@
   github: reinh-bader/fgsl
   description: Fortran interface to the GNU Scientific Library
   categories: numerical interfaces
+  build-systems: make
 
 - name: SciFortran
   github: aamaricci/SciFortran
   description: collection of fortran modules and procedures for scientific calculations.
   categories: numerical
   version: none
+  build-systems: cmake
 
 - name: Los Alamos Grid Toolbox (LaGriT)
   github: lanl/LaGriT
   description: a library of user callable tools that provide mesh generation, mesh optimization and dynamic mesh maintenance
   categories: numerical
   license: BSD
+  build-systems: cmake make
 
 - name: DBCSR
   github: cp2k/dbcsr
   description: Distributed block compresseed sparse row matrix library
   categories: numerical
   tags: linear-algebra parallel mpi openmp cuda hip
+  build-systems: cmake
 
 - name: PSBLAS
   github: sfilippone/psblas3
@@ -1211,6 +1279,7 @@
   categories: numerical data-types
   tags: linear-algebra mpi
   license: BSD-3-Clause
+  build-systems: cmake make
 
 - name: GALAHAD
   github: ralna/GALAHAD
@@ -1239,6 +1308,7 @@
   gitlab: everythingfunctional/quaff
   description: Quantities for Fortran. Make math with units more convenient
   categories: numerical
+  build-systems: fpm
 
 - name: rng_fortran
   github: jannisteunissen/rng_fortran
@@ -1247,6 +1317,7 @@
   tags: uniform normal poisson distributed
   license: GPL-3.0
   version: none
+  build-systems: make
 
 - name: libnegf
   github: libnegf/libnegf
@@ -1254,12 +1325,14 @@
   categories: numerical
   tags: transport electronic-structure
   license: LGPL-3.0
+  build-systems: cmake
 
 - name: ddPCM
   github: filippolipparini/ddPCM
   description: A fast domain decomposition based implementation of the COSMO solvation model
   categories: numerical
   tags: continuum-solvation cosmo pcm cpcm
+  build-systems: make
 
 - name: PoisFFT
   github: LadaF/PoisFFT
@@ -1282,6 +1355,7 @@
   description: A massively parallel library for computing the functions of sparse matrices.
   categories: numerical
   tags: mpi
+  build-systems: cmake
 
 - name: QMD-PROGRESS
   github: lanl/qmd-progress
@@ -1289,6 +1363,7 @@
   categories: numerical
   tags: mpi
   license: BSD-3-Clause
+  build-systems: cmake
 
 - name: DelaunaySparse
   github: vtopt/DelaunaySparse
@@ -1302,18 +1377,19 @@
   github: geospace-code/maptran3d
   description: Geodesy, 3D coordinate conversions for ECEF, ENU, ECI, ...
   categories: numerical
-  build-systems: fpm
+  build-systems: fpm cmake
 
 - name: RPNcalc
   github: scivision/rpn-calc-fortran
   description: Reverse Polish Notation calculator for interactive console use
   categories: numerical
-  build-systems: fpm
+  build-systems: fpm cmake
 
 - name: Incompact3d
   github: xcompact3d/incompact3d
   description: Solver for the incompressible Navier-Stokes equations
   categories: numerical
+  build-systems: cmake
 
 - name: 2DECOMP&FFT
   url: http://www.2decomp.org/
@@ -1356,6 +1432,7 @@
   description: A parallel multifrontal solver for sparse linear systems based on QR and Cholesky decomposition
   categories: numerical
   tags: qr-decomposition cholesky-decomposition sparse multifrontal least-squares
+  build-systems: cmake
 
 - name: dtFFT
   github: ShatrovOA/dtFFT
@@ -1363,6 +1440,7 @@
   categories: numerical
   tags: mpi cuda fft parallel distributed-memory
   license: GPL-3.0
+  build-systems: cmake
 
 - name: diffstruc
   github: nedtaylor/diffstruc
@@ -1370,7 +1448,7 @@
   categories: numerical
   tags: automatic-differentiation adjoint
   license: MIT
-  build-systems: fpm
+  build-systems: fpm cmake
 
 - name: formal
   github: berkeleylab/formal
@@ -1425,6 +1503,7 @@
   categories: scientific
   license: LGPL-3.0-or-later
   tags: tight-binding quantum-mechanics density-functional-theory
+  build-systems: cmake
 
 - name: Elk
   url: https://elk.sourceforge.io/
@@ -1439,6 +1518,7 @@
   categories: scientific
   license: LGPL-3.0-or-later
   tags: machine-learning atomistic-simulations
+  build-systems: cmake
 
 - name: LATTE
   github: lanl/LATTE
@@ -1446,6 +1526,7 @@
   categories: scientific
   license: GPL-2.0
   tags: tight-binding molecular-dynamics
+  build-systems: make
 
 - name: WRF
   github: wrf-model/WRF
@@ -1453,6 +1534,7 @@
   categories: scientific
   license: Public domain
   tags: weather-forecasting atmospheric-modelling
+  build-systems: cmake make
 
 - name: MFC
   github: MFlowCode/MFC
@@ -1460,6 +1542,7 @@
   categories: scientific
   tags: computational-fluid-dynamics multiphase compressible gpu openacc high-performance-computing
   license: MIT
+  build-systems: cmake
 
 - name: lesgo
   github: lesgo-jhu/lesgo
@@ -1467,11 +1550,13 @@
   categories: scientific
   version: none
   tags: geophysical-fluid-dynamics large-eddy-simulation
+  build-systems: cmake
 
 - name: Tracmass
   github: TRACMASS/tracmass
   description: Lagrangian particle tracking code
   categories: scientific
+  build-systems: make
 
 - name: fds
   github: firemodels/fds
@@ -1479,12 +1564,14 @@
   categories: scientific
   license: NIST-PD-fallback
   tags: geophysical-fluid-dynamics large-eddy-simulation
+  build-systems: cmake
 
 - name: Quantum ESPRESSO
   github: QEF/q-e
   description: Quantum ESPRESSO is an integrated suite of Open-Source computer codes for electronic-structure calculations and materials modeling at the nanoscale
   categories: scientific
   tags: electronic-structure quantum-chemistry physics molecular-dynamics mpi
+  build-systems: cmake make
 
 - name: BandUP
   github: band-unfolding/bandup
@@ -1501,6 +1588,7 @@
   github: mapmeld/fortran-machine
   description: A Fortran Model-View-Controller web platform
   categories: other
+  build-systems: make
 
 - name: Nek5000
   github: Nek5000/Nek5000
@@ -1515,6 +1603,7 @@
   categories: scientific
   tags: quantum-chemistry physics molecular-dynamics metadynamics mpi cuda
   license: GPL-2.0
+  build-systems: cmake
 
 - name: Castro
   github: AMReX-Astro/Castro
@@ -1529,12 +1618,14 @@
   categories: scientific
   tags: electronic-structure quantum-chemistry physics molecular-dynamics mpi quantum-mechanics-molecular-mechanics
   license: GPL-2
+  build-systems: make
 
 - name: ABINIT
   github: abinit/abinit
   description: ABINIT is a software suite to calculate the optical, mechanical, vibrational, and other observable properties of materials
   categories: scientific
   tags: electronic-structure quantum-chemistry physics molecular-dynamics mpi
+  build-systems: cmake
 
 - name: NASTRAN 93
   github: nasa/NASTRAN-93
@@ -1565,6 +1656,7 @@
   categories: scientific
   tags: computational-chemistry parallel-computing electronic-structure molecular-simulations density-functional-theory hartree-fock quantum-chemistry
   license: MPL-2.0
+  build-systems: cmake make
 
 - name: "OFF"
   github: szaghi/OFF
@@ -1573,6 +1665,7 @@
   tags: godunov riemann euler runge-kutta structured finite-volume
   license: GPL-3.0
   version: none
+  build-systems: make
 
 - name: freeCappuccino
   github: nikola-m/freeCappuccino
@@ -1587,6 +1680,7 @@
   description: A code for fast, massively-parallel direct numerical simulations (DNS) of canonical flows
   categories: scientific
   tags: fluid-dynamics computational-fluid-dynamics turbulence high-performance-computing
+  build-systems: make
 
 - name: ICAR
   github: NCAR/icar
@@ -1599,6 +1693,7 @@
   description: Atomic interaction potentials based on artificial neural networks
   categories: scientific
   version: none
+  build-systems: cmake
 
 - name: ADflow
   github: mdolab/adflow
@@ -1606,6 +1701,7 @@
   categories: scientific
   tags: simulation computational-fluid-dynamics automatic-differentiation adjoint structured multiblock overset python high-performance-computing mpi reynolds-averaged-navier-stokes finite-volume
   license: LGPL-2.1-only
+  build-systems: make
 
 - name: Truchas
   gitlab: truchas/truchas
@@ -1613,6 +1709,7 @@
   categories: scientific
   tags: fluid-dynamics metal-casting multiphysics high-performance-computing
   license: BSD-3-Clause
+  build-systems: cmake
 
 - name: dftatom
   github: certik/dftatom
@@ -1621,6 +1718,7 @@
   tags: electronic-structure atomic
   license: MIT
   version: 1.0.4
+  build-systems: cmake
 
 - name: MESA
   github: MESAHub/mesa
@@ -1629,6 +1727,7 @@
   tags: stellar astrophysics
   license: LGPL-2.1
   version: 24.08.1
+  build-systems: make
 
 - name: Wannier90
   github: wannier-developers/wannier90
@@ -1636,6 +1735,7 @@
   categories: scientific
   tags: electronic-structure
   version: none
+  build-systems: cmake make
 
 - name: WHIZARD
   url: https://whizard.hepforge.org/
@@ -1651,6 +1751,7 @@
   categories: numerical scientific
   tags: quantum-monte-carlo electronic-structure
   version: none
+  build-systems: cmake make
 
 - name: OpenMolcas
   gitlab: Molcas/OpenMolcas
@@ -1658,6 +1759,7 @@
   categories: scientific
   tags: electronic-structure casscf caspt2
   license: LGPL-2.1
+  build-systems: cmake
 
 - name: Octopus
   gitlab: octopus-code/octopus
@@ -1666,6 +1768,7 @@
   tags: electronic-structure
   license: GPL-2.0
   version: none
+  build-systems: cmake
 
 - name: pencil-code
   github: pencil-code/pencil-code
@@ -1680,6 +1783,7 @@
   categories: scientific
   tags: astrophysics smoothed-particle-hydrodynamics magnetohydrodynamics hydrodynamics
   license: GPL-3.0
+  build-systems: make
 
 - name: MOM6
   github: NOAA-GFDL/MOM6
@@ -1688,12 +1792,14 @@
   license: GPL-3.0
   version: none
   tags: ocean-modelling geophysical-fluid-dynamics
+  build-systems: make
 
 - name: FMS
   github: NOAA-GFDL/FMS
   description: Flexible Modeling System
   categories: scientific
   tags: atmospheric-modelling ocean-modelling climate-modelling
+  build-systems: cmake
 
 - name: SNAP
   github: lanl/SNAP
@@ -1714,6 +1820,7 @@
   categories: scientific
   license: BSD-3-Clause
   tags: weather-forecasting climate-modelling ocean-modelling atmospheric-modelling geophysical-fluid-dynamics
+  build-systems: cmake make
 
 - name: CFL3D
   github: nasa/CFL3D
@@ -1741,6 +1848,7 @@
   description: Open Source High-Order Unstructured Discontinuous Galerkin Fluid Dynamics Solver
   categories: scientific
   version: none
+  build-systems: fpm cmake
 
 - name: MITgcm
   github: MITgcm/MITgcm
@@ -1753,19 +1861,21 @@
   description: Simulates acoustic (fluid), elastic (solid), coupled acoustic/elastic, poroelastic or seismic wave propagation in any type of conforming mesh of hexahedra (structured or not)
   categories: scientific
   version: none
+  build-systems: make
 
 - name: DFT-D4
   github: dftd4/dftd4
   description: A Generally Applicable Atomic-Charge Dependent London Dispersion Correction
   categories: scientific
   tags: density-functional-theory dispersion-correction
-  build-systems: fpm
+  build-systems: fpm cmake
 
 - name: libmbd
   github: libmbd/libmbd
   description: Many-body dispersion library
   categories: scientific
   tags: dispersion-correction
+  build-systems: cmake make
 
 - name: xtb
   github: grimme-lab/xtb
@@ -1773,6 +1883,7 @@
   categories: scientific
   tags: quantum-chemistry computational-chemistry atomistic-simulations
   license: LGPL-3.0-or-later
+  build-systems: cmake
 
 - name: qcxms
   github: qcxms/qcxms
@@ -1787,6 +1898,7 @@
   categories: scientific
   tags: computational-chemistry atomistic-simulations conformational-analysis metadynamics
   license: LGPL-3.0-or-later
+  build-systems: cmake
 
 - name: eT
   gitlab: eT-program/eT
@@ -1794,6 +1906,7 @@
   categories: scientific
   tags: electronic-structure coupled-cluster
   license: GPL-3.0
+  build-systems: cmake
 
 - name: tinker
   github: TinkerTools/tinker
@@ -1809,6 +1922,7 @@
   categories: scientific
   tags: electronic-structure density-functional-theory molecular-dynamics mpi
   license: GPL-3.0
+  build-systems: cmake
 
 - name: Dalton
   gitlab: dalton/dalton
@@ -1816,6 +1930,7 @@
   categories: scientific
   tags: electronic-structure relativistic
   license: LGPL-2.1
+  build-systems: cmake
 
 - name: LSDalton
   gitlab: dalton/lsdalton
@@ -1823,6 +1938,7 @@
   categories: scientific
   tags: electronic-structure relativistic
   license: LGPL-2.1
+  build-systems: cmake
 
 - name: BigDFT
   gitlab: l_sim/bigdft-suite
@@ -1838,11 +1954,13 @@
   tags: molecular-dynamics mpi
   version: 5.0
   license: LGPL-3.0
+  build-systems: cmake
 
 - name: Gemini3D
   github: gemini3d/gemini3d
   description: 3D ionospheric model covering local (> 10 gyroradii) to global scales.
   categories: scientific
+  build-systems: cmake
 
 - name: SNaC
   github: p-costa/SNaC
@@ -1850,6 +1968,7 @@
   categories: scientific
   tags: fluid-dynamics computational-fluid-dynamics turbulence high-performance-computing
   version: none
+  build-systems: make
 
 - name: FMM3D
   github: flatironinstitute/FMM3D
@@ -1857,6 +1976,7 @@
   categories: numerical
   tags: fast-multipole-method
   license: Apache-2.0
+  build-systems: make
 
 - name: fmm2d
   github: flatironinstitute/fmm2d
@@ -1864,6 +1984,7 @@
   categories: numerical
   tags: fast-multipole-method
   license: Apache-2.0
+  build-systems: cmake make
 
 - name: DAMASK
   github: eisenforschung/DAMASK
@@ -1871,6 +1992,7 @@
   categories: scientific
   tags: plasticity simulation material multiphysics
   license: GPL-3.0
+  build-systems: cmake make
 
 - name: Cantera
   github: Cantera/cantera
@@ -1884,6 +2006,7 @@
   categories: scientific
   tags: high-performance-computing earthquakes dynamic-rupture
   license: BSD-3-Clause
+  build-systems: cmake
 
 - name: MOKIT
   gitlab: jxzou/mokit
@@ -1891,6 +2014,7 @@
   categories: scientific
   tags: electronic-structure quantum-chemistry casscf
   license: Apache-2.0
+  build-systems: fpm
 
 - name: raffle
   github: ExeQuantCode/RAFFLE
@@ -1898,7 +2022,7 @@
   categories: scientific
   tags: material structure phase atomic molecular-modeling
   license: GPL-3.0
-  build-systems: fpm
+  build-systems: fpm cmake
 
 - name: GEOS-Chem
   github: geoschem/geos-chem
@@ -1906,6 +2030,7 @@
   categories: scientific
   tags: climate chemistry atmospheric-modelling atmospheric-chemistry
   license: MIT
+  build-systems: cmake
 
 - name: LFRic core
   github: MetOffice/lfric_core
@@ -1913,6 +2038,7 @@
   categories: scientific
   tags: weather climate high-performance-computing
   license: BSD-3-Clause
+  build-systems: make
 
 - name: LFRic apps
   github: MetOffice/lfric_apps
@@ -1935,13 +2061,14 @@
   description: Easy examples of scientific computing with modern, powerful, easy Fortran 2018 standard
   categories: examples
   tags: block coarray contiguous namelist openmp random submodule iso_fortran_env
-  build-systems: fpm
+  build-systems: fpm cmake
 
 - name: Fortran patterns
   github: farhanjk/FortranPatterns
   description: Popular design patterns implemented in Fortran
   categories: examples
   version: none
+  build-systems: fpm
 
 - name: Numerical methods in fortran
   github: planelles20/numerical-methods-fortran
@@ -1949,6 +2076,7 @@
   categories: examples numerical
   tags: ordinary-differential-equation partial-differential-equation integration stochastic quadrature plot
   version: none
+  build-systems: make
 
 - name: Fortran Equation Parser
   github: FluidNumerics/feq-parse
@@ -1957,20 +2085,21 @@
   tags: equation-parser
   version: none
   license: Apache2.0
-  build-systems: fpm
+  build-systems: fpm cmake
 
 - name: Tsunami
   github: modern-fortran/tsunami
   description: A parallel shallow water equations solver
   categories: examples
   version: none
+  build-systems: make
 
 - name: Blocktran
   github: fortran-gaming/blocktran
   description: Object-oriented Fortran falling block game using Curses console graphics
   categories: examples
   tags: games
-  build-systems: fpm
+  build-systems: fpm cmake
 
 - name: yaFyaml
   github: Goddard-Fortran-Ecosystem/yaFyaml
@@ -1978,6 +2107,7 @@
   categories: libraries
   tags: configuration yaml
   license: Apache-2.0
+  build-systems: cmake
 
 - name: VTMOP
   github: vtopt/VTMOP
@@ -2002,3 +2132,4 @@
   tags: machine-learning interatomic-potential crystal-structure-prediction electrostatic-energy-forces ions
   license: GPL-2.0
   version: none
+  build-systems: make
