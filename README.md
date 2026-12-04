@@ -29,7 +29,12 @@ pixi run serve        # preview at http://localhost:8000
 The contributors shown on the [community page](https://fortran-lang.org/community)
 are stored in `data/contributors.yml`, which is committed to the repository.
 The build only reads this file and never queries GitHub.
-To refresh it from the GitHub API, run
+
+The `update_contributors.yml` workflow refreshes it from the GitHub API every
+Monday and commits any changes to `main`; the nightly build then publishes them.
+To update it sooner, start that workflow by hand from the
+[Actions tab](https://github.com/fortran-lang/webpage/actions/workflows/update_contributors.yml),
+or run
 
 ```sh
 pixi run update-contributors

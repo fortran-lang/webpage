@@ -3,7 +3,8 @@
 #  Runs `pixi run update-contributors` once a week (and on manual dispatch)
 #  and commits any changes to data/contributors.yml on main. The nightly build
 #  in build.yml then deploys the site with the new list. Pull requests that
-#  touch this file run the update check without committing or pushing.
+#  change this workflow, the script or the pixi environment run the update
+#  without committing or pushing, and the log shows what would change.
 #
 
 name: Update Contributors
@@ -13,9 +14,13 @@ on:
   pull_request:
     paths:
       - ".github/workflows/update_contributors.yml"
+      - "update_contributors.py"
+      - "pixi.toml"
+      - "pixi.lock"
   schedule:
-    # Weekly on Monday at 02:00 UTC
-    - cron: "0 2 * * 1"
+    # Weekly on Monday at 02:17 UTC. GitHub may delay or drop scheduled runs
+    # at the start of an hour, when many workflows are scheduled.
+    - cron: "17 2 * * 1"
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -46,10 +51,14 @@ jobs:
       - name: Update contributor list
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: pixi run update-contributors
+        run: |
+          pixi run update-contributors
+          git diff data/contributors.yml
 
+      # Only commit on main: pull requests (whose ref is refs/pull/...) and
+      # manual runs from other branches just show the changes above.
       - name: Commit and push updated contributors
-        if: github.event_name != 'pull_request'
+        if: github.ref == 'refs/heads/main'
         run: |
           if git diff --quiet data/contributors.yml; then
             echo "No changes to data/contributors.yml."
@@ -59,5 +68,7 @@ jobs:
           git config user.email "53436240+fortran-lang@users.noreply.github.com"
           git add data/contributors.yml
           git commit -m "Update contributors list"
-          git pull --rebase
-          git push
+          # Fetch only main: the checkout is configured for all branches, and
+          # a plain `git pull` would download gh-pages with its whole history.
+          git pull --rebase origin main
+          git push origin HEAD:main
