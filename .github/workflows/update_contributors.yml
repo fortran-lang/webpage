@@ -1,9 +1,9 @@
 # GitHub action to refresh data/contributors.yml periodically
 #
-#  Runs `pixi run update-contributors` once a week (and on manual dispatch),
-#  commits any changes to data/contributors.yml on main, and triggers the Sphinx
-#  build workflow to regenerate and deploy the site. Pull requests that touch
-#  this file run the update check without committing or pushing.
+#  Runs `pixi run update-contributors` once a week (and on manual dispatch)
+#  and commits any changes to data/contributors.yml on main. The nightly build
+#  in build.yml then deploys the site with the new list. Pull requests that
+#  touch this file run the update check without committing or pushing.
 #
 
 name: Update Contributors
@@ -29,7 +29,6 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write # commit and push updated data/contributors.yml
-      actions: write # dispatch build.yml to regenerate the site
 
     steps:
       - name: Checkout page source
@@ -50,11 +49,9 @@ jobs:
         run: pixi run update-contributors
 
       - name: Commit and push updated contributors
-        id: commit
         if: github.event_name != 'pull_request'
         run: |
           if git diff --quiet data/contributors.yml; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No changes to data/contributors.yml."
             exit 0
           fi
@@ -64,12 +61,3 @@ jobs:
           git commit -m "Update contributors list"
           git pull --rebase
           git push
-          echo "changed=true" >> "$GITHUB_OUTPUT"
-
-      # Pushes made with GITHUB_TOKEN do not trigger `on: push` workflows, so
-      # dispatch build.yml explicitly when data/contributors.yml changed on main.
-      - name: Regenerate webpage
-        if: steps.commit.outputs.changed == 'true' && github.ref == 'refs/heads/main'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh workflow run build.yml --ref main
