@@ -2,20 +2,24 @@
 #
 #  Runs `pixi run update-contributors` once a week (and on manual dispatch),
 #  commits any changes to data/contributors.yml on main, and triggers the Sphinx
-#  build workflow to regenerate and deploy the site.
+#  build workflow to regenerate and deploy the site. Pull requests that touch
+#  this file run the update check without committing or pushing.
 #
 
 name: Update Contributors
 
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/workflows/update_contributors.yml"
   schedule:
     # Weekly on Monday at 02:00 UTC
     - cron: "0 2 * * 1"
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions: {}
 
@@ -47,13 +51,14 @@ jobs:
 
       - name: Commit and push updated contributors
         id: commit
+        if: github.event_name != 'pull_request'
         run: |
           if git diff --quiet data/contributors.yml; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No changes to data/contributors.yml."
             exit 0
           fi
-          git config user.name "Fortran"
+          git config user.name "Fortran-lang maintainers"
           git config user.email "53436240+fortran-lang@users.noreply.github.com"
           git add data/contributors.yml
           git commit -m "Update contributors list"
