@@ -55,10 +55,11 @@ jobs:
           pixi run update-contributors
           git diff data/contributors.yml
 
-      # Only commit on main: pull requests (whose ref is refs/pull/...) and
-      # manual runs from other branches just show the changes above.
+      # Only commit on main of fortran-lang/webpage: pull requests (whose ref
+      # is refs/pull/...), manual runs from other branches and scheduled runs
+      # in forks just show the changes above.
       - name: Commit and push updated contributors
-        if: github.ref == 'refs/heads/main'
+        if: github.repository == 'fortran-lang/webpage' && github.ref == 'refs/heads/main'
         run: |
           if git diff --quiet data/contributors.yml; then
             echo "No changes to data/contributors.yml."
