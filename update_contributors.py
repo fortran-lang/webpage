@@ -1,8 +1,9 @@
 """Update ``data/contributors.yml`` from the GitHub API.
 
 The website build only reads the committed ``data/contributors.yml`` and never
-queries GitHub. Run this script (``pixi run update-contributors``) to refresh
-the list and commit the result.
+queries GitHub. The ``update_contributors.yml`` workflow runs this script
+(``pixi run update-contributors``) every week and commits any changes to
+``main``. The script can also be run by hand.
 
 Authentication (optional, but avoids GitHub's limit of 60 unauthenticated
 requests per hour) is taken from, in order:

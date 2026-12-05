@@ -1,0 +1,75 @@
+# GitHub action to refresh data/contributors.yml periodically
+#
+#  Runs `pixi run update-contributors` once a week (and on manual dispatch)
+#  and commits any changes to data/contributors.yml on main. The nightly build
+#  in build.yml then deploys the site with the new list. Pull requests that
+#  change this workflow, the script or the pixi environment run the update
+#  without committing or pushing, and the log shows what would change.
+#
+
+name: Update Contributors
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/workflows/update_contributors.yml"
+      - "update_contributors.py"
+      - "pixi.toml"
+      - "pixi.lock"
+  schedule:
+    # Weekly on Monday at 02:17 UTC. GitHub may delay or drop scheduled runs
+    # at the start of an hour, when many workflows are scheduled.
+    - cron: "17 2 * * 1"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions: {}
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # commit and push updated data/contributors.yml
+
+    steps:
+      - name: Checkout page source
+        uses: actions/checkout@v7
+
+      # Installs Python and dependencies from pixi.lock.
+      - name: Setup pixi
+        uses: prefix-dev/setup-pixi@v0.11.3
+        with:
+          locked: true
+          cache: true
+
+      # Authenticate with GITHUB_TOKEN so GitHub API requests are not limited
+      # to 60 unauthenticated requests per hour.
+      - name: Update contributor list
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          pixi run update-contributors
+          git diff data/contributors.yml
+
+      # Only commit on main of fortran-lang/webpage: pull requests (whose ref
+      # is refs/pull/...), manual runs from other branches and scheduled runs
+      # in forks just show the changes above.
+      - name: Commit and push updated contributors
+        if: github.repository == 'fortran-lang/webpage' && github.ref == 'refs/heads/main'
+        run: |
+          if git diff --quiet data/contributors.yml; then
+            echo "No changes to data/contributors.yml."
+            exit 0
+          fi
+          git config user.name "Fortran-lang maintainers"
+          git config user.email "53436240+fortran-lang@users.noreply.github.com"
+          git add data/contributors.yml
+          git commit -m "Update contributors list"
+          # Fetch only main: the checkout is configured for all branches, and
+          # a plain `git pull` would download gh-pages with its whole history.
+          git pull --rebase origin main
+          git push origin HEAD:main
