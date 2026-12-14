@@ -4,6 +4,11 @@ Python with NumPy and Fortran are very similar in terms of
 expressiveness and features. This rosetta stone shows how to implement
 many common idioms in both languages side by side.
 
+For an interactive experience, try the
+[Python-to-Fortran Playground](https://beliavsky.github.io/python-to-fortran-playground/run/),
+which translates Python NumPy code into Fortran and allows you to run
+both the original Python code and the translated Fortran code.
+
 ## How to Execute Code Snippets
 
 Consider for example the following code snippets:
