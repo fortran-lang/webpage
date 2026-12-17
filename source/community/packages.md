@@ -51,9 +51,9 @@ The following criteria are not required but are recommended:
 
 2. Users should open a pull request using the 'Package index request' template
 
-3. At least three Fortran-lang community members shall review the request against the criteria above
+3. At least one Fortran-lang community member shall review the request against the criteria above
 
-4. If three or more Fortran-lang community members agree that the package should be listed and there is no significant objection, then the pull request will be merged
+4. If one or more Fortran-lang community members agree that the package should be listed and there is no significant objection, then the pull request will be merged
 
 ## Package index requests
 
