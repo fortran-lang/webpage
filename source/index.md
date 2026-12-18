@@ -63,6 +63,8 @@ What is the status of Fortran?
 Fortran is mature and under active development.
 The latest revision of the language is
 [Fortran 2023](https://wg5-fortran.org/N2201-N2250/N2212.pdf).
+For the latest published interpretations, see the
+[Fortran 2023 Interpretation Document](https://go.lbl.gov/fortran-2023).
 There are over a dozen open source and proprietary
 [Fortran compilers](compilers).
 Further, open source projects like the
@@ -95,8 +97,8 @@ the latest news.
 Join the discussion about all things Fortran on the
 <a href="https://fortran-lang.discourse.group" target="_blank">fortran-lang discourse.</a>
 </p>
-<h4><i class="fab fa-twitter"></i> Twitter</h4>
-<a href="https://twitter.com/fortranlang" class="twitter-follow-button" data-show-count="true"
+<h4><i class="fab fa-x-twitter"></i> X</h4>
+<a href="https://x.com/fortranlang" class="twitter-follow-button" data-show-count="true"
 data-size="large">@fortranlang</a>
 <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
 <h4><i class="fas fa-rss"></i> RSS feed</h4>

@@ -67,16 +67,17 @@ If you use the "Commit suggestion" button, you will need to update the local cop
 
 Once your pull request is approved, usually by at least two other community members, it will be merged into the webpage default branch by the maintainers at which point it will be published to the fortran-lang.org site.
 
-If required, the repository maintainers can build a public preview of your proposed changes which will be available to view at `fortran-lang.org/pr/<pr_id>/` where `<pr_id>` is the numeric identifier of your pull request.
+A public preview of the English pages of your proposed changes is built automatically for every pull request and will be available to view at `https://fortran-lang.github.io/webpage-previews/pr/<pr_id>/` where `<pr_id>` is the numeric identifier of your pull request.
+A comment with the link is added to the pull request once the preview is ready.
 
 This allows reviewers to directly view the generated result of your PR.
 
-**Note:** if you push subsequent commits to your pull request branch, you must rebuild the pull request preview by commenting on
-the pull request with '#build_preview'.
+The preview is updated automatically with every new commit pushed to your pull request branch.
+For a first-time contributor, a maintainer may first need to approve running the workflows on the pull request.
 
-After a pull request has been merged and successfully rendered, the workflows will delete the preview build.
+After a pull request has been merged or closed, the workflows will delete the preview build.
 
-**Note:** if your pull request preview link doesn't work or doesn't update after re-building, try adding a random parameter to the end of the URL, _e.g._ `https://fortran-lang.org/pr/98?v=2` - the name and value of the parameter don't matter, but use different values for each update.
+**Note:** if your pull request preview link doesn't work or doesn't update after re-building, try adding a random parameter to the end of the URL, _e.g._ `https://fortran-lang.github.io/webpage-previews/pr/98/?v=2` - the name and value of the parameter don't matter, but use different values for each update.
 This will force the GitHub content delivery network to serve you an updated version instead of a cached version which is out-of-date.
 
 ## Style guide

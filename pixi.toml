@@ -1,0 +1,32 @@
+[workspace]
+name = "fortran-lang-webpage"
+description = "The fortran-lang.org website"
+channels = ["conda-forge"]
+platforms = ["linux-64", "osx-64", "osx-arm64"]
+
+[dependencies]
+python = "3.13.*"
+# Needed by the Fortran playground extension, which compiles code examples
+gfortran = "==16.2.0"
+pyyaml = "*"
+# Keep in sync with requirements.txt
+sphinx = "==9.2.0"
+ablog = "==0.11.13"
+pydata-sphinx-theme = "==0.23.0"
+myst-parser = "==5.1.0"
+sphinx-design = "==0.7.0"
+sphinx-copybutton = "==0.5.2"
+sphinx-jinja = "==2.0.2"
+jinja2 = "==3.1.6"
+ruff = "==0.17.3"
+requests = "==2.34.2"
+pre-commit = "==4.7.0"
+sphinx-sitemap = "==2.9.0"
+sphinx-favicon = "==1.1.0"
+sphinx-tags = "==0.4"
+
+[tasks]
+# Build all languages, or only the given ones: `pixi run build en`
+build = { cmd = "python build.py", description = "Build the website into build/html" }
+update-contributors = { cmd = "python update_contributors.py", description = "Refresh data/contributors.yml from the GitHub API" }
+serve = { cmd = "python -m http.server -d build/html", description = "Serve build/html at http://localhost:8000" }

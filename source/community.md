@@ -57,7 +57,7 @@ This website is open source and contributions are welcome!
 
 :::
 
-<script> 
+<script>
 GitHubActivity.feed({
     username: "fortran-lang",
     repository: "stdlib",
@@ -155,12 +155,21 @@ on the project workflow and recommended practices.
 [Contributor guide for fpm](https://github.com/fortran-lang/fpm/blob/HEAD/CONTRIBUTING.md)<br>
 [Contributor guide for fortran-lang.org](community/contributing)
 
+::::
+
+::::{grid-item-card}
+:shadow: none
+
 :::{div} sd-text-left sd-fs-4
-Fortran-lang governance
+Governance
 :::
 
-The [governance](community/governance) model used by the Fortran-lang community
+Learn how the Fortran-lang community is organized and how administrators,
+maintainers, and contributors collaborate in the
+[governance model](community/governance).
+
 ::::
+
 ::::{grid-item-card}
 :shadow: none
 
@@ -184,9 +193,9 @@ The [Fortran index](https://fortran-index.github.io) hackathon
 series is a great way to get involved with the Fortran-lang community. The
 series consists of virtual 2.5 hour events held every couple of months in which
 participants work towards improving the Fortran-lang website - particularly the
-[package index](https://fortran-lang.org/packages/). The hackathons are welcome
-to everyone, regardless of experience level. Registration forms for upcoming
-events are posted on the [Fortran-lang
+[package index](https://fortran-lang.org/packages/). The hackathons are open to
+everyone, regardless of experience level. Registration forms for upcoming events
+are posted on the [Fortran-lang
 discourse](https://fortran-lang.discourse.group/).
 
 ::::
@@ -197,41 +206,29 @@ discourse](https://fortran-lang.discourse.group/).
 Fortran-lang Contributors
 :::
 
-:::{div} sd-text-left sd-fs-4 sd-text-primary
-:::
+:::::{jinja} contributors
 
-::::::{jinja} contributors
-
-:::::{grid} 6
+::::{grid} 6
 :gutter: 1
-{% for j in contributor | batch(6, '&nbsp;') %}
+{% for username in contributor %}
 
-{% for i in j %}
-{% if i != '&nbsp;' %}
-
-::::{grid-item-card}
-:shadow: none
-
-:::{grid-item-card} [{{i}}]({{"https://github.com/"+i}})
-:shadow: none
-:img-top: https://github.com/{{i}}.png?size=100
+:::{grid-item-card} [{{username}}](https://github.com/{{username}})
+:img-top: https://github.com/{{username}}.png?size=100
 :shadow: none
 :text-align: center
 :::
+
+{% endfor %}
+
 ::::
 
-{% endif %}
-{% endfor %}
-{% endfor %}
-
 :::::
-
-::::::
 
 :::{toctree}
 :hidden:
 community/history
 community/contributing
+community/governance
 community/minibooks
 community/packages
 :::
