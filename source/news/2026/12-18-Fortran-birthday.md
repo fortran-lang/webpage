@@ -71,8 +71,7 @@ Damian Rouson giving the keynote talk
 Following the keynote address, there were four lightning talks on exciting
 developments for attendees to consider using, as well as three lightning talks
 on community initiatives that they could consider getting involved in. (See the
-[event webpage](https://fortran-index.github.io/fortran-index/page/fortran_birthday.html)
-for the full programme.)
+[event webpage][Event] for the full programme.)
 
 The workshop concluded with a breakout discussion on five topics: Fortran
 standards, language features, GPUs and HPC, community, and tooling.
@@ -85,10 +84,12 @@ some early Fortran standard documents, classic textbooks, and IBM machine pins.
 
 The main workshop was followed by a drinks reception in the exhibition hall,
 which included a demonstration of the 1940's experimental computer,
-['Baby'](https://en.wikipedia.org/wiki/Manchester_Baby).
+['Baby'](https://en.wikipedia.org/wiki/Manchester_Baby), and four poster
+presentations. (Again, see the [event webpage][Event] for the full programme.)
 
 ![Workshop photo](https://fortran-index.github.io/fortran-index/media/birthday.jpg)
 Workshop photo
 
 [CIUK]: https://www.sc.stfc.ac.uk/ciuk-2026/
 [ICCS]: https://iccs.cam.ac.uk/
+[Event]: https://fortran-index.github.io/fortran-index/page/fortran_birthday.html
