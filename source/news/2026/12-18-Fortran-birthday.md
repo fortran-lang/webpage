@@ -4,7 +4,7 @@ date: 2026-12-18
 author: Joe Wallwork
 ...
 
-# Celebrating 70 years of Fortran
+# Reflections on the Fortran 70th birthday celebrations
 
 *Joe Wallwork, Institute of Computing for Climate Science, University of
 Cambridge, jw2423@cam.ac.uk*
