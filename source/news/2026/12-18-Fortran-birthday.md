@@ -74,7 +74,16 @@ on community initiatives that they could consider getting involved in. (See the
 [event webpage][Event] for the full programme.)
 
 The workshop concluded with a breakout discussion on five topics: Fortran
-standards, language features, GPUs and HPC, community, and tooling.
+standards, language features, GPUs and HPC, community, and tooling. Some
+interesting ideas that came up in the breakout session included:
+
+- Could we set up a suite of benchmark applications suite that compiler vendors
+  are required to support?
+- Could we set up a joint user-vendor group that is beyond the standards
+  committee?
+- Could we develop an easy way to get 'homemade' solutions into the standard?
+- Could we set up an interactive 'introduction to Fortran' training programme
+  specifically for RSEs that covers working with legacy code?
 
 In addition to the talks, there was plenty of opportunity for discussion and
 some attendees contributed Fortran memorabilia to a temporary exhibit, including
