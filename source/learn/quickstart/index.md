@@ -6,6 +6,10 @@ types, variables, arrays, control flow and functions.
 
 The contents of this tutorial are shown in the navigation bar on the left with the current page highlighted bold.
 
+You can run the tutorial examples in your browser using the
+[multi-compiler Fortran Playground](https://beliavsky.github.io/fortran-playground/).
+You can also [share your code with a link](https://github.com/Beliavsky/fortran-playground#sharing-code-with-a-link).
+
 ```{toctree}
 :maxdepth: 2
 :hidden:
