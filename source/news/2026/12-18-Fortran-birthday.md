@@ -49,9 +49,19 @@ The Fortran index hackathon series (described in a
 [previous blog post](https://fortran-lang.org/news/2026/01-23-Fortran-index-blogpost/))
 focused on making improvements to the Fortran-lang
 [package index](https://fortran-lang.org/packages/). We made great progress with
-some long-standing tasks, including filtering/sorting packages, closer
-integration with fpm, and CI automation. Hopefully these improvements will all
-be available soon.
+some long-standing tasks, including filtering/sorting packages (coming soon!),
+CI automation, and closer integration with fpm. CI automation improvements
+include a preview build for the
+[webpage](https://github.com/fortran-lang/webpage) repo, which is now
+automatically created once actions are approved by a maintainer. Regarding the
+`fpm` improvements, since
+[fpm:#1434](https://github.com/fortran-lang/fpm/pull/1434) `fpm` now has the
+ability to find other packages. You can now run
+```sh
+$ fpm find <keyword>
+```
+to search the package index names and tags.
+
 
 ## Main workshop
 
