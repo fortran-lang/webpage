@@ -208,5 +208,12 @@ developers together and showcasing modern tooling:
 - **PackagingCon 2021 & 2023**: Fortran-lang contributors presented `fpm` at
   [PackagingCon][packagingcon], connecting the Fortran ecosystem with package
   management communities across other programming languages.
+- **Celebrating 70 years of Fortran** (December 1, 2026): Hosted by the
+  Institute of Computing for Climate Science (ICCS) at the Science and Industry
+  Museum in Manchester, UK, featuring the first in-person Fortran index
+  hackathon, a Fortran testing code clinic, a retrospective workshop with a
+  keynote by Damian Rouson, lightning talks, and breakout discussions. Read more
+  in the [follow-up blog post][fortran-birthday-2026].
 
 [packagingcon]: https://packaging-con.org/
+[fortran-birthday-2026]: https://fortran-lang.org/news/2026/12-21-Fortran-birthday/
