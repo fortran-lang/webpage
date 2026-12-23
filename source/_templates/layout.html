@@ -1,4 +1,5 @@
-{% extends "!layout.html" %} {% block extrahead %}
+{% extends "!layout.html" %}
+{% block extrahead %}
 <meta
   name="description"
   content="Fortran : High-performance parallel programming language"
@@ -7,22 +8,22 @@
   name="keywords"
   content="High-performance, parallel, programming language"
 />
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
 <script type="text/javascript">
-  var pr_number = -1;
-  $(document).ready(function () {
-    if (window.location.href.indexOf("/pr/") > -1) {
-      pr_number = window.location.href.split("/").indexOf("pr") + 1;
-      document.getElementById("pr").innerHTML =
-        "pull request " + window.location.href.split("/")[pr_number];
-      document.getElementById("pr").href =
-        "https://github.com/fortran-lang/webpage/pull/" +
-        window.location.href.split("/")[pr_number];
-      var banner = document.getElementById("banner");
+  document.addEventListener("DOMContentLoaded", function () {
+    var match = window.location.pathname.match(/\/pr\/(\d+)(?:\/|$)/);
+    if (!match) return;
+    var prNumber = match[1];
+    var prLink = document.getElementById("pr");
+    var banner = document.getElementById("banner");
+    if (prLink && banner) {
+      prLink.textContent = "pull request " + prNumber;
+      prLink.href = "https://github.com/fortran-lang/webpage/pull/" + prNumber;
       banner.style.display = "block";
     }
   });
 </script>
+{%- endblock %}
+{% block docs_body %}
 <div id="banner" style="display: none" class="container">
   <h3>
     <svg
@@ -46,4 +47,5 @@
     <a id="pr"></a>
   </h3>
 </div>
+{{ super() }}
 {%- endblock %}
