@@ -41,7 +41,7 @@ topics.
 
 ## Sponsors
 
-This event is make possible by the generous support of our sponsors. These
+This event is made possible by the generous support of our sponsors. These
 include platinum sponsors [AMD](https://www.amd.com/en.html) and
 [Dell Technologies](https://www.dell.com/en-uk), as well as bronze sponsors
 [CAKE](https://www.cake.ac.uk/), [OpenMP](https://www.openmp.org/), and
