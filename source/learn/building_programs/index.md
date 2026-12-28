@@ -54,5 +54,6 @@ Include files and modules <include_files>
 Managing libraries (static and dynamic libraries) <managing_libraries>
 Build tools <build_tools>
 An introduction to make <project_make>
+Debugging your programs <debugging>
 Distributing your programs <distributing>
 ```
