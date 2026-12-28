@@ -280,9 +280,32 @@ def generate_category_pages(app, config):
             f.write(content)
 
 
+def write_package_index_json(app, exception):
+    """Publish the package index as packages/index.json, for tools such as `fpm find`.
+
+    The packages are the entries of data/package_index.yml, with every value
+    kept as the string written there. Only the English build writes the file.
+    """
+    if exception is not None or language != "en" or app.builder.format != "html":
+        return
+
+    with data_files["package-index"].open(encoding="utf-8") as f:
+        # BaseLoader reads every value as a string: version 1.10 stays "1.10"
+        packages = yaml.load(f, Loader=yaml.BaseLoader)
+
+    out_dir = pathlib.Path(app.outdir, "packages")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    with open(out_dir / "index.json", "w", encoding="utf-8") as f:
+        json.dump({"version": 1, "packages": packages}, f, indent=2, ensure_ascii=False)
+        f.write("\n")
+
+
 def setup(app):
     """Drive the Sphinx build."""
 
     # Tasks to run once config has been initialised
     app.connect("config-inited", generate_package_pages)
     app.connect("config-inited", generate_category_pages)
+
+    # Tasks to run once the pages are written
+    app.connect("build-finished", write_package_index_json)
