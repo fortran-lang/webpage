@@ -88,3 +88,81 @@ a = 3 * 1.0_dp / 4  ! 'a' is equal to 0.75_dp
 To print floating point numbers without losing precision use the unlimited
 format specifier `(g0)` or the exponential representation `(es24.16e3)`,
 which will give you 17 significant digits of printout.
+
+## Comparing Floating Point Numbers
+
+Because binary floating point formats cannot represent most decimal fractions
+exactly (for example, `0.1`), arithmetic operations can introduce small
+rounding errors. As a result, direct equality checks with `==` or `/=` often
+fail:
+
+```fortran
+real(dp) :: a, b
+a = 0.1_dp + 0.2_dp
+b = 0.3_dp
+print *, a == b  ! prints F
+```
+
+Instead, compare floating point numbers by checking whether their difference
+is within a chosen tolerance:
+
+- **Absolute tolerance** (`abs(a - b) <= abs_tol`): useful when comparing
+  values close to zero, where relative differences are not meaningful.
+- **Relative tolerance** (`abs(a - b) <= rel_tol * max(abs(a), abs(b))`):
+  scales with the magnitude of the operands, so it works across very large
+  and very small non-zero numbers.
+
+Combining both gives a general-purpose comparison function:
+
+```fortran
+elemental logical function is_close(a, b, rel_tol, abs_tol)
+   real(dp), intent(in) :: a, b
+   real(dp), intent(in), optional :: rel_tol, abs_tol
+   real(dp) :: rtol, atol
+
+   rtol = 1.0e-9_dp
+   if (present(rel_tol)) rtol = rel_tol
+
+   atol = 0.0_dp
+   if (present(abs_tol)) atol = abs_tol
+
+   is_close = abs(a - b) <= max(rtol * max(abs(a), abs(b)), atol)
+end function is_close
+```
+
+The tolerances should reflect the precision of the type and the scale of the
+problem. The intrinsic function `epsilon(1.0_dp)` returns the machine epsilon
+for `real(dp)` (approximately `2.22e-16`), which provides a lower bound on
+meaningful relative tolerances. Note that if `NaN` values may occur, they
+should be checked explicitly with `ieee_is_nan` from the intrinsic
+`ieee_arithmetic` module.
+
+## Avoid Real Variables in `do` Loops
+
+Using a `real` variable as a `do` loop counter was marked obsolescent in
+Fortran 95 and deleted from the Fortran 2018 standard. Repeatedly adding a
+floating point step accumulates rounding error, which can cause the loop
+values to drift or the loop to execute an unexpected number of iterations:
+
+```fortran
+! Avoid: real loop counter (deleted in Fortran 2018)
+real(dp) :: x
+do x = 0.0_dp, 1.0_dp, 0.1_dp
+   print *, x
+end do
+```
+
+Instead, use an `integer` loop counter and compute the `real` value inside the
+loop:
+
+```fortran
+integer :: i
+integer, parameter :: n = 10
+real(dp), parameter :: step = 0.1_dp
+real(dp) :: x
+
+do i = 0, n
+   x = i * step
+   print *, x
+end do
+```
