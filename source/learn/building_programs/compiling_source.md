@@ -100,4 +100,4 @@ Compilers also differ in the options they support, but in general:
   used before it has been given a value, for instance or checks if some
   extension to the language is used;
 - Options for the location of include or module files, see below;
-- Options for debugging.
+- Options for debugging, see [Debugging your programs](debugging).
