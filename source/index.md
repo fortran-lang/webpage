@@ -12,6 +12,34 @@ Fortran <br> High-performance parallel programming language
 {bdg-link-primary}`Get started <learn/>`
 :::
 
+:::{div} sd-text-center sd-fs-3 sd-font-weight-bold sd-text-primary
+Fortran at a glance
+:::
+
+:::{div} sd-text-center
+A compact Laplace equation solver showing Fortran's array syntax and readable mathematical notation.
+:::
+
+:::{div} landing-code
+```fortran
+program laplace
+  implicit none
+  integer, parameter :: dp = kind(0.0d0), n = 100, niter = 80000
+  real(dp) :: u(n, n)
+  integer :: i
+
+  u(1, :) = 1
+  u(2:, :) = 0
+  do i = 1, niter
+    u(2:n-1, 2:n-1) = ((u(3:, 2:n-1) + u(:n-2, 2:n-1)) + &
+      (u(2:n-1, 3:) + u(2:n-1, :n-2))) / 4
+  end do
+
+  print *, sum(u), sum(u**2)
+end program laplace
+```
+:::
+
 :::{div} sd-fs-3 sd-font-weight-bold sd-text-primary
 Features
 :::
